@@ -84,6 +84,15 @@ export default function SettingsScreen() {
             icon={<Star size={18} color={Colors.warning} />}
             onPress={() => router.push("/appearance")}
           />
+
+          {/* RESEARCH SPIKE (sprint 2): only visible while developing, remove after the decision */}
+          {__DEV__ && (
+            <SettingsRow
+              label="Research spike"
+              icon={<Ionicons name="flask-outline" size={18} color="#1F5857" />}
+              onPress={() => router.push("/spike")}
+            />
+          )}
         </View>
 
         {/* Privacy */}

@@ -151,6 +151,16 @@ export default function LoginScreen() {
                 <Text style={styles.switchLink}>Create account</Text>
               </Pressable>
             </View>
+
+            {/* Development only: the new design (app/nura). Remove once it replaces this screen. */}
+            {__DEV__ && (
+              <Pressable
+                accessibilityRole="link"
+                onPress={() => router.push('/nura' as Href)}
+                style={{ alignSelf: 'center', marginTop: 16 }}>
+                <Text style={styles.switchLink}>Open the new Nura design (dev)</Text>
+              </Pressable>
+            )}
           </View>
         </ScrollView>
       </KeyboardAvoidingView>

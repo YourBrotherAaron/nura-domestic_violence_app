@@ -1,0 +1,80 @@
+/**
+ * Puts the active scheme's colours on the screen.
+ *
+ * - For NativeWind classes (bg-nura-action, text-nura-on-surface, ...) it sets the
+ *   CSS variables behind them with `vars()`.
+ * - For props that classes can't reach (icon colours, placeholder text, svg strokes)
+ *   it exposes the raw hex values through `useNuraTheme().colors`.
+ * - For the few components that mix roles (summary card, Saved chip, glass nav, ...) it
+ *   exposes `useNuraTheme().ui`, worked out per scheme in schemes.ts.
+ */
+import { StatusBar } from 'expo-status-bar';
+import { vars } from 'nativewind';
+import { createContext, useContext, useMemo, useState, type ReactNode } from 'react';
+import { View } from 'react-native';
+
+import {
+  DEFAULT_NAV_TINT,
+  DEFAULT_SCHEME,
+  SCHEMES,
+  componentColors,
+  hexToRgbChannels,
+  toKebab,
+  type ColorRoles,
+  type ComponentColors,
+  type NavTint,
+  type SchemeId,
+} from './schemes';
+
+type ThemeValue = {
+  schemeId: SchemeId;
+  setSchemeId: (id: SchemeId) => void;
+  colors: ColorRoles;
+  ui: ComponentColors;
+  dark: boolean;
+  navTint: NavTint;
+  setNavTint: (t: NavTint) => void;
+};
+
+const ThemeContext = createContext<ThemeValue | null>(null);
+
+const toCssVars = (colors: Partial<ColorRoles>) =>
+  vars(
+    Object.fromEntries(
+      Object.entries(colors).map(([role, hex]) => [`--nura-${toKebab(role)}`, hexToRgbChannels(hex)]),
+    ),
+  );
+
+// Built once, so switching scheme is just picking another object.
+const CSS_VARS = Object.fromEntries(
+  Object.values(SCHEMES).map((s) => [s.id, toCssVars(s.colors)]),
+) as Record<SchemeId, ReturnType<typeof vars>>;
+const UI = Object.fromEntries(Object.values(SCHEMES).map((s) => [s.id, componentColors(s)])) as Record<SchemeId, ComponentColors>;
+
+/** CSS variables for the inside of a strong card: its muted text can differ from the screen's (dark scheme). */
+export const strongCardVars = (ui: ComponentColors) => toCssVars({ onSurfaceVar: ui.strongMuted });
+
+export function NuraThemeProvider({ children }: { children: ReactNode }) {
+  const [schemeId, setSchemeId] = useState<SchemeId>(DEFAULT_SCHEME);
+  const [navTint, setNavTint] = useState<NavTint>(DEFAULT_NAV_TINT);
+  const dark = !!SCHEMES[schemeId].dark;
+  const value = useMemo(
+    () => ({ schemeId, setSchemeId, colors: SCHEMES[schemeId].colors, ui: UI[schemeId], dark, navTint, setNavTint }),
+    [schemeId, dark, navTint],
+  );
+
+  return (
+    <ThemeContext.Provider value={value}>
+      <View style={[{ flex: 1 }, CSS_VARS[schemeId]]} className="bg-nura-bg">
+        <StatusBar style={dark ? 'light' : 'dark'} />
+        {children}
+      </View>
+    </ThemeContext.Provider>
+  );
+}
+
+export function useNuraTheme() {
+  const ctx = useContext(ThemeContext);
+  if (!ctx) throw new Error('useNuraTheme must be used inside <NuraThemeProvider>');
+  return ctx;
+}

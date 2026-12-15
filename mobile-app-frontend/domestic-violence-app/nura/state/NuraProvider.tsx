@@ -1,0 +1,148 @@
+/**
+ * App state for the Nura front-end (demo version, kept in memory).
+ *
+ * Screens only talk to this hook, never to each other. When the backend is ready,
+ * swap the bodies of these functions for calls to services/api.ts and the screens
+ * stay the same.
+ */
+import { createContext, useCallback, useContext, useMemo, useRef, useState, type ReactNode } from 'react';
+
+import { DEMO_ENTRIES, type Entry, type EntryKind } from './mock-data';
+
+/** Failures you can trigger from the demo panel to show the error screens. */
+export type SimulatedFailure = 'off' | 'mic' | 'camera' | 'upload' | 'password';
+
+type Recording = {
+  /** milliseconds recorded before the last pause */
+  bankedMs: number;
+  /** when the current stretch started, null while paused */
+  since: number | null;
+  /** started from the cover app (hold the progress ring) */
+  hidden: boolean;
+};
+
+type NuraState = {
+  entries: Entry[];
+  addEntry: (kind: EntryKind, seconds?: number) => void;
+  clearEntries: () => void;
+  resetEntries: () => void;
+
+  coverApp: string;
+  setCoverApp: (name: string) => void;
+
+  /** set once round 1 of a practice is done, so its setup card stays marked */
+  practiced: { tap: boolean; hold: boolean };
+  markPracticed: (which: 'tap' | 'hold') => void;
+
+  simulate: SimulatedFailure;
+  setSimulate: (f: SimulatedFailure) => void;
+  /** returns true (once) when this failure was switched on, then switches it off */
+  takeFailure: (f: Exclude<SimulatedFailure, 'off'>) => boolean;
+
+  recording: Recording | null;
+  startRecording: (hidden?: boolean) => void;
+  pauseRecording: () => void;
+  resumeRecording: () => void;
+  /** stops and returns the recorded length in seconds */
+  stopRecording: () => number;
+
+  toast: string | null;
+  showToast: (text: string) => void;
+};
+
+const NuraContext = createContext<NuraState | null>(null);
+
+/** Pass `now` from state when rendering, so the value updates on every tick. */
+export const recordedSeconds = (r: Recording | null, now = Date.now()) =>
+  r ? Math.floor((r.bankedMs + (r.since === null ? 0 : now - r.since)) / 1000) : 0;
+
+const nowLabel = () => {
+  const d = new Date();
+  return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+};
+
+export function NuraProvider({ children }: { children: ReactNode }) {
+  const [entries, setEntries] = useState<Entry[]>(DEMO_ENTRIES);
+  const [coverApp, setCoverApp] = useState('Bloom');
+  const [practiced, setPracticed] = useState({ tap: false, hold: false });
+  const [simulate, setSimulate] = useState<SimulatedFailure>('off');
+  const [recording, setRecording] = useState<Recording | null>(null);
+  const [toast, setToast] = useState<string | null>(null);
+  const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const addEntry = useCallback((kind: EntryKind, seconds = 0) => {
+    setEntries((cur) => [
+      {
+        id: String(Date.now()),
+        kind,
+        day: 'Today',
+        time: nowLabel(),
+        extra: kind === 'voice' ? `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}` : undefined,
+        incident: null,
+      },
+      ...cur,
+    ]);
+  }, []);
+
+  const showToast = useCallback((text: string) => {
+    if (toastTimer.current) clearTimeout(toastTimer.current);
+    setToast(text);
+    toastTimer.current = setTimeout(() => setToast(null), 1800);
+  }, []);
+
+  const takeFailure = useCallback(
+    (f: Exclude<SimulatedFailure, 'off'>) => {
+      if (simulate !== f) return false;
+      setSimulate('off');
+      return true;
+    },
+    [simulate],
+  );
+
+  const startRecording = useCallback((hidden = false) => {
+    setRecording((r) => r ?? { bankedMs: 0, since: Date.now(), hidden });
+  }, []);
+  const pauseRecording = useCallback(() => {
+    setRecording((r) => (r && r.since !== null ? { ...r, bankedMs: r.bankedMs + Date.now() - r.since, since: null } : r));
+  }, []);
+  const resumeRecording = useCallback(() => {
+    setRecording((r) => (r && r.since === null ? { ...r, since: Date.now() } : r));
+  }, []);
+  const stopRecording = useCallback(() => {
+    const seconds = recordedSeconds(recording);
+    setRecording(null);
+    return seconds;
+  }, [recording]);
+
+  const value = useMemo<NuraState>(
+    () => ({
+      entries,
+      addEntry,
+      clearEntries: () => setEntries([]),
+      resetEntries: () => setEntries(DEMO_ENTRIES),
+      coverApp,
+      setCoverApp,
+      practiced,
+      markPracticed: (which) => setPracticed((p) => ({ ...p, [which]: true })),
+      simulate,
+      setSimulate,
+      takeFailure,
+      recording,
+      startRecording,
+      pauseRecording,
+      resumeRecording,
+      stopRecording,
+      toast,
+      showToast,
+    }),
+    [entries, addEntry, coverApp, practiced, simulate, takeFailure, recording, startRecording, pauseRecording, resumeRecording, stopRecording, toast, showToast],
+  );
+
+  return <NuraContext.Provider value={value}>{children}</NuraContext.Provider>;
+}
+
+export function useNura() {
+  const ctx = useContext(NuraContext);
+  if (!ctx) throw new Error('useNura must be used inside <NuraProvider>');
+  return ctx;
+}

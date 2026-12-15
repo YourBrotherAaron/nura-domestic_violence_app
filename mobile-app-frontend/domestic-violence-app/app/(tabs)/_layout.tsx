@@ -39,7 +39,7 @@ export default function TabLayout() {
         options={{
           title: 'Home',
           tabBarIcon: ({ color, focused }) => (
-            <Ionicons name={focused ? 'home' : 'home-outline'} size={25} color={color} />
+            <Ionicons name={focused ? 'home' : 'home-outline'} size={25} color={color as string} />
           ),
         }}
       />
@@ -48,7 +48,7 @@ export default function TabLayout() {
         options={{
           title: 'Case',
           tabBarIcon: ({ color, focused }) => (
-            <Ionicons name={focused ? 'folder' : 'folder-outline'} size={25} color={color} />
+            <Ionicons name={focused ? 'folder' : 'folder-outline'} size={25} color={color as string} />
           ),
         }}
       />
@@ -57,7 +57,7 @@ export default function TabLayout() {
         options={{
           title: 'Plan',
           tabBarIcon: ({ color, focused }) => (
-            <Ionicons name={focused ? 'shield' : 'shield-outline'} size={25} color={color} />
+            <Ionicons name={focused ? 'shield' : 'shield-outline'} size={25} color={color as string} />
           ),
         }}
       />
@@ -66,7 +66,7 @@ export default function TabLayout() {
         options={{
           title: 'Resources',
           tabBarIcon: ({ color, focused }) => (
-            <Ionicons name={focused ? 'book' : 'book-outline'} size={25} color={color} />
+            <Ionicons name={focused ? 'book' : 'book-outline'} size={25} color={color as string} />
           ),
         }}
       />
@@ -75,7 +75,7 @@ export default function TabLayout() {
         options={{
           title: 'Settings',
           tabBarIcon: ({ color, focused }) => (
-            <Ionicons name={focused ? 'cog' : 'cog-outline'} size={25} color={color} />
+            <Ionicons name={focused ? 'cog' : 'cog-outline'} size={25} color={color as string} />
           ),
         }}
       />

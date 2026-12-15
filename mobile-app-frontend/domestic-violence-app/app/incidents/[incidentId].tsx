@@ -9,6 +9,7 @@ import {
   Text,
   View,
 } from 'react-native';
+import type { ScrollViewInstance } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import {
@@ -216,7 +217,7 @@ export default function IncidentDetailScreen() {
     incidentId?: string;
     refresh?: string;
   }>();
-  const scrollViewRef = useRef<ScrollView>(null);
+  const scrollViewRef = useRef<ScrollViewInstance>(null);
   const parsedIncidentId = useMemo(() => Number(incidentId), [incidentId]);
   const targetedEvidenceId = useMemo(() => {
     const parsedEvidenceId = Number(evidenceId);
