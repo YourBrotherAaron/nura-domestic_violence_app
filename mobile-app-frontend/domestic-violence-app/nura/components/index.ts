@@ -3,6 +3,7 @@ export { AddEntryActions } from './AddEntryActions';
 export { BottomNav, useNavLayout } from './BottomNav';
 export { ContrastCheck } from './ContrastCheck';
 export { CoverAppHome } from './cover/CoverAppHome';
+export { CoverAppPicker } from './CoverAppPicker';
 export { EmergencyCard } from './EmergencyCard';
 export { EntryRow } from './EntryRow';
 export { PracticeResult, type PracticePhase } from './PracticeResult';

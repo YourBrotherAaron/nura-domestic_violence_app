@@ -22,7 +22,7 @@ export default function SettingsScreen() {
         {/* "Hidden behind" matches setup's "Hide Nura behind another app" */}
         <SectionLabel>How Nura stays hidden</SectionLabel>
         <ListGroup>
-          <ListRow leading={{ icon: 'visibility-off' }} title="Hidden behind" sub={coverApp} trailing={<Chevron />} onPress={() => go('disguise')} />
+          <ListRow leading={{ icon: 'visibility-off' }} title="Hidden behind" sub={coverApp} trailing={<Chevron />} onPress={() => go('hiddenBehind')} />
         </ListGroup>
 
         <SectionLabel>Quick exit</SectionLabel>

@@ -40,6 +40,7 @@ app/nura/
   setup/way-in.tsx      setup 3: your private way in (tap 3x) and the hidden recording (hold 3 s)
   sign-in.tsx           setup 4: sign in
   home.tsx case.tsx resources.tsx settings.tsx      the 4 tabs (case.tsx is the Record tab)
+  hidden-behind.tsx     change the cover app, opened from Settings
   record/               note, voice, camera, saved, not-saved, mic-denied, camera-denied
   entry/[id].tsx        one entry in the record
   cover.tsx             the cover app shown after Hide (tap the ring 3x / hold it 3 s)

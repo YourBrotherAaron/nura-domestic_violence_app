@@ -20,6 +20,7 @@ export const ROUTES = {
   case: '/nura/case',
   resources: '/nura/resources',
   settings: '/nura/settings',
+  hiddenBehind: '/nura/hidden-behind',
 
   note: '/nura/record/note',
   voice: '/nura/record/voice',
