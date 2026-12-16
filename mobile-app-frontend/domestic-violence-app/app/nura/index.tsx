@@ -1,4 +1,4 @@
-// Setup 1/4 · Welcome
+// Setup 1/5 · Welcome
 import { EmergencyCard } from '@/nura/components';
 import { Body, Button, Card, Content, Dock, Hint, Muted, Screen, Title, TopBar } from '@/nura/components/ui';
 import { go } from '@/nura/navigation';

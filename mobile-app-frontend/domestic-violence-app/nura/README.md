@@ -26,9 +26,11 @@ nura/
                         Switch, TextField, Screen/TopBar/BackPill/Content/Dock, Typography, ...
     *.tsx               Nura-specific pieces built from ui/: TabScreen + the floating glass
                         BottomNav, SummaryCard, EntryRow, EmergencyCard, ResourceRow,
-                        ProtectionCard, StatusMessage, the cover app, the practice parts and
+                        ProtectionCard, PermissionSwitchRow, StatusMessage, the cover app, the practice parts and
                         the two way-in animations (WayInArt)
-  hooks/                useTripleTap (secret way in), usePractice (both practices), useSaveEntry
+  hooks/                useTripleTap (secret way in), usePractice (both practices), useSaveEntry,
+                        usePermission (microphone and camera),
+                        useMicRecorder (the real microphone, used by NuraProvider)
   state/
     NuraProvider.tsx    app state (entries, cover app, recording, toast, demo failures)
     mock-data.ts        demo content, to be replaced by services/api.ts
@@ -38,7 +40,8 @@ app/nura/
   index.tsx             setup 1: welcome
   setup/disguise.tsx    setup 2: hide Nura behind another app (the cover app)
   setup/way-in.tsx      setup 3: your private way in (tap 3x) and the hidden recording (hold 3 s)
-  sign-in.tsx           setup 4: sign in
+  setup/permissions.tsx setup 4: allow the microphone and the camera
+  sign-in.tsx           setup 5: sign in
   home.tsx case.tsx resources.tsx settings.tsx      the 4 tabs (case.tsx is the Record tab)
   hidden-behind.tsx     change the cover app, opened from Settings
   record/               note, voice, camera, saved, not-saved, mic-denied, camera-denied
@@ -99,6 +102,7 @@ When you change a colour in `schemes.ts`, run it again.
 ## Still to connect (search for `TODO`)
 
 - Sign in and saving entries through `services/api.ts`
-- Real camera (`expo-camera`), audio recording and playback (`expo-audio`), microphone and camera permission
+- Real camera (`expo-camera`)
+- Keeping the audio: the microphone records, but the file is deleted on Stop (`hooks/useMicRecorder.ts`). Playback too
 - Password reset ("Forgot password?") and the real explanation per place on Resources
 - The glass nav has no blur yet (it would need `expo-blur`); it is tinted, not frosted

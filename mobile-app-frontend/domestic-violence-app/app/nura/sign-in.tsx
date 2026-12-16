@@ -1,4 +1,4 @@
-// Setup 4/4 · Sign in (demo: any email and password work)
+// Setup 5/5 · Sign in (demo: any email and password work)
 //
 // The error never says which of the two was wrong: "that password does not match" would tell
 // someone trying an email (a hacker, or an abuser checking a partner's email) that it has a Nura

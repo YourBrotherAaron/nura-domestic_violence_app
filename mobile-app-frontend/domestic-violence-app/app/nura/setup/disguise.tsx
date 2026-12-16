@@ -1,4 +1,4 @@
-// Setup 2/4 · Hide Nura behind another app (the cover app)
+// Setup 2/5 · Hide Nura behind another app (the cover app)
 // From the V2 user testing: people did not understand what a "cover app" is, so the screen says
 // what happens in plain words and names the app they pick.
 import { CoverAppPicker } from '@/nura/components';

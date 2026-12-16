@@ -5,8 +5,10 @@
  * swap the bodies of these functions for calls to services/api.ts and the screens
  * stay the same.
  */
-import { createContext, useCallback, useContext, useMemo, useRef, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { AppState, Platform } from 'react-native';
 
+import { useMicRecorder } from '@/nura/hooks/useMicRecorder';
 import { DEMO_ENTRIES, type Entry, type EntryKind } from './mock-data';
 
 /** Failures you can trigger from the demo panel to show the error screens. */
@@ -40,10 +42,14 @@ type NuraState = {
   takeFailure: (f: Exclude<SimulatedFailure, 'off'>) => boolean;
 
   recording: Recording | null;
-  startRecording: (hidden?: boolean) => void;
+  /**
+   * turns the microphone on; false when that did not work. `recording` is set once it really records.
+   * `signal` is the buzz of the hidden recording.
+   */
+  startRecording: (hidden?: boolean, signal?: () => Promise<unknown>) => Promise<boolean>;
   pauseRecording: () => void;
   resumeRecording: () => void;
-  /** stops and returns the recorded length in seconds */
+  /** stops the microphone and returns the recorded length in seconds */
   stopRecording: () => number;
 
   toast: string | null;
@@ -55,6 +61,10 @@ const NuraContext = createContext<NuraState | null>(null);
 /** Pass `now` from state when rendering, so the value updates on every tick. */
 export const recordedSeconds = (r: Recording | null, now = Date.now()) =>
   r ? Math.floor((r.bankedMs + (r.since === null ? 0 : now - r.since)) / 1000) : 0;
+
+const paused = (r: Recording | null): Recording | null =>
+  r && r.since !== null ? { ...r, bankedMs: r.bankedMs + Date.now() - r.since, since: null } : r;
+const resumed = (r: Recording | null): Recording | null => (r && r.since === null ? { ...r, since: Date.now() } : r);
 
 const nowLabel = () => {
   const d = new Date();
@@ -99,20 +109,54 @@ export function NuraProvider({ children }: { children: ReactNode }) {
     [simulate],
   );
 
-  const startRecording = useCallback((hidden = false) => {
-    setRecording((r) => r ?? { bankedMs: 0, since: Date.now(), hidden });
-  }, []);
+  const { start, pause, resume, stop } = useMicRecorder();
+  // True from the first request until Stop, so two quick starts never open the microphone twice.
+  const micBusy = useRef(false);
+
+  const startRecording = useCallback(
+    async (hidden = false, signal?: () => Promise<unknown>) => {
+      if (micBusy.current) return true;
+      micBusy.current = true;
+      const started = await start(signal);
+      if (started) setRecording({ bankedMs: 0, since: Date.now(), hidden });
+      else micBusy.current = false;
+      return started;
+    },
+    [start],
+  );
   const pauseRecording = useCallback(() => {
-    setRecording((r) => (r && r.since !== null ? { ...r, bankedMs: r.bankedMs + Date.now() - r.since, since: null } : r));
-  }, []);
+    pause();
+    setRecording(paused);
+  }, [pause]);
   const resumeRecording = useCallback(() => {
-    setRecording((r) => (r && r.since === null ? { ...r, since: Date.now() } : r));
-  }, []);
+    resume();
+    setRecording(resumed);
+  }, [resume]);
   const stopRecording = useCallback(() => {
     const seconds = recordedSeconds(recording);
     setRecording(null);
+    stop(); // a new start waits for this, see useMicRecorder
+    micBusy.current = false;
     return seconds;
-  }, [recording]);
+  }, [recording, stop]);
+
+  // Phones pause the microphone while the app is in the background (or the screen is locked) and
+  // expo-audio resumes it after. The timer does the same, so it never counts time that was not recorded.
+  const pausedByPhone = useRef(false);
+  const running = recording !== null && recording.since !== null;
+  useEffect(() => {
+    if (Platform.OS === 'web') return;
+    const sub = AppState.addEventListener('change', (s) => {
+      if (s === 'background' && running) {
+        pausedByPhone.current = true;
+        setRecording(paused);
+      } else if (s === 'active' && pausedByPhone.current) {
+        pausedByPhone.current = false;
+        setRecording(resumed);
+      }
+    });
+    return () => sub.remove();
+  }, [running]);
 
   const value = useMemo<NuraState>(
     () => ({

@@ -32,6 +32,7 @@ import { useNuraTheme } from '@/nura/theme/ThemeProvider';
 
 const JUMPS: [RouteName, string][] = [
   ['welcome', 'Setup'],
+  ['permissions', 'Allow recording'],
   ['signIn', 'Sign in'],
   ['cover', 'Cover app (quick exit)'],
   ['home', 'Home'],

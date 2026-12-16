@@ -1,11 +1,11 @@
-// Record · Voice note (demo: the timer runs, no audio is recorded yet)
+// Record · Voice note (the microphone really records, but the audio is not kept yet: see useMicRecorder)
 import { useEffect, useState } from 'react';
 import { Animated, Easing, Pressable, Text, View } from 'react-native';
 
 import { TabScreen } from '@/nura/components';
 import { Content, Icon, Muted, Spacer, TopBar } from '@/nura/components/ui';
 import { useSaveEntry } from '@/nura/hooks/useSaveEntry';
-import { back } from '@/nura/navigation';
+import { back, swap } from '@/nura/navigation';
 import { recordedSeconds, useNura } from '@/nura/state/NuraProvider';
 import { useNuraTheme } from '@/nura/theme/ThemeProvider';
 
@@ -51,11 +51,19 @@ export default function VoiceNoteScreen() {
 
   // Start when the screen opens (keeps going if it was started hidden from the cover app).
   useEffect(() => {
-    startRecording(false);
+    let open = true;
+    startRecording(false).then((started) => {
+      // only while this screen is open: after Hide it would show Nura over the cover app
+      if (!started && open) swap('micDenied');
+    });
     const t = setInterval(() => setNow(Date.now()), 250);
-    return () => clearInterval(t);
+    return () => {
+      open = false;
+      clearInterval(t);
+    };
   }, [startRecording]);
 
+  const starting = recording === null;
   const paused = recording !== null && recording.since === null;
   const stop = () => save('voice', stopRecording());
 
@@ -66,13 +74,13 @@ export default function VoiceNoteScreen() {
         <Spacer />
         <View className="flex-row items-center gap-1.5 rounded-full border border-nura-outline px-2.5 py-0.5">
           {/* the brand colour: red is only for Call 112 */}
-          <View className={`h-2 w-2 rounded-full bg-nura-primary ${paused ? 'opacity-30' : ''}`} />
-          <Text className="font-manrope-medium text-[12px] text-nura-on-surface">{paused ? 'Paused' : 'Recording'}</Text>
+          <View className={`h-2 w-2 rounded-full bg-nura-primary ${paused || starting ? 'opacity-30' : ''}`} />
+          <Text className="font-manrope-medium text-[12px] text-nura-on-surface">{starting ? 'Starting…' : paused ? 'Paused' : 'Recording'}</Text>
         </View>
         <Text className="font-manrope-bold text-[40px] text-nura-on-surface" style={{ fontVariant: ['tabular-nums'] }}>
           {mmss(recordedSeconds(recording, now))}
         </Text>
-        <Waveform paused={paused} />
+        <Waveform paused={paused || starting} />
         {recording?.hidden && (
           <Text className="max-w-[260px] text-center font-manrope-semibold text-[13px] text-nura-on-surface">
             {"Started while Nura was hidden. Stop it when you're safe."}
@@ -83,6 +91,7 @@ export default function VoiceNoteScreen() {
         <View className="flex-row items-end justify-center gap-11 pb-3.5">
           <Pressable
             accessibilityRole="button"
+            disabled={starting}
             onPress={paused ? resumeRecording : pauseRecording}
             className="items-center gap-1">
             {/* An outlined action like Try now: an off-white circle with an outline and icon in the action colour */}
@@ -91,7 +100,7 @@ export default function VoiceNoteScreen() {
             </View>
             <Text className="font-manrope-medium text-[11px] text-nura-on-surface">{paused ? 'Resume' : 'Pause'}</Text>
           </Pressable>
-          <Pressable accessibilityRole="button" accessibilityLabel="Stop and save" onPress={stop} className="items-center gap-1 active:scale-95">
+          <Pressable accessibilityRole="button" accessibilityLabel="Stop and save" disabled={starting} onPress={stop} className="items-center gap-1 active:scale-95">
             <View className="h-[84px] w-[84px] items-center justify-center rounded-full bg-nura-action">
               <View className="h-4 w-4 rounded-[3px] bg-nura-on-action" />
             </View>

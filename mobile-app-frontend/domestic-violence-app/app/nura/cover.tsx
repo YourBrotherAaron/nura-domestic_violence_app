@@ -5,6 +5,7 @@ import * as Haptics from 'expo-haptics';
 
 import { CoverAppHome } from '@/nura/components';
 import { Screen } from '@/nura/components/ui';
+import { checkPermission } from '@/nura/hooks/usePermission';
 import { useTripleTap } from '@/nura/hooks/useTripleTap';
 import { startFresh } from '@/nura/navigation';
 import { useNura } from '@/nura/state/NuraProvider';
@@ -13,12 +14,14 @@ export default function CoverAppScreen() {
   const { coverApp, recording, startRecording } = useNura();
   const taps = useTripleTap({ onTriple: () => startFresh(recording ? 'voice' : 'home') });
 
-  const startHiddenRecording = () => {
+  const startHiddenRecording = async () => {
     // A hold also starts the tap count over, so the taps around it never add up to opening Nura by accident.
     taps.reset();
-    // A short buzz is the only sign the recording started.
-    Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
-    startRecording(true);
+    // Without the microphone nothing starts: no pop-up over the cover app, and no buzz, which
+    // would wrongly say that it is recording.
+    if ((await checkPermission('mic')) !== 'granted') return;
+    // A short buzz is the only sign from Nura that the recording started.
+    startRecording(true, () => Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {}));
   };
 
   return (

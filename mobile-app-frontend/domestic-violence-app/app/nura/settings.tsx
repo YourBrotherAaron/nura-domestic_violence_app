@@ -1,7 +1,7 @@
-// Tab · Settings: how Nura stays hidden, quick exit, practice, backup (+ demo controls in development)
+// Tab · Settings: how Nura stays hidden, quick exit, microphone and camera access, practice, backup (+ demo controls in development)
 import { useState } from 'react';
 
-import { TabScreen } from '@/nura/components';
+import { PermissionSwitchRow, TabScreen } from '@/nura/components';
 import { Chevron, Chip, Content, ListGroup, ListRow, SectionLabel, Switch, TopBar } from '@/nura/components/ui';
 import { go } from '@/nura/navigation';
 import { HIDDEN_REC, WAY_IN } from '@/nura/state/mock-data';
@@ -38,6 +38,12 @@ export default function SettingsScreen() {
             sub={notifications ? 'On, no content shown' : 'Off, nothing shows'}
             trailing={<Switch value={notifications} onValueChange={setNotifications} accessibilityLabel="Notifications" />}
           />
+        </ListGroup>
+
+        <SectionLabel>Microphone and camera</SectionLabel>
+        <ListGroup>
+          <PermissionSwitchRow kind="mic" />
+          <PermissionSwitchRow kind="camera" />
         </ListGroup>
 
         {/* The same two gestures as setup's "Your private way in", each with its practice. */}

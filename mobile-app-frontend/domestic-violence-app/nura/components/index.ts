@@ -6,6 +6,7 @@ export { CoverAppHome } from './cover/CoverAppHome';
 export { CoverAppPicker } from './CoverAppPicker';
 export { EmergencyCard } from './EmergencyCard';
 export { EntryRow } from './EntryRow';
+export { PermissionSwitchRow } from './PermissionSwitchRow';
 export { PracticeResult, type PracticePhase } from './PracticeResult';
 export { PracticeStrip } from './PracticeStrip';
 export { PracticeTip } from './PracticeTip';

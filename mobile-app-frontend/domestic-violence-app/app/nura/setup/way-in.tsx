@@ -1,4 +1,4 @@
-// Setup 3/4 · Your private way in: the two gestures in the cover app, each with an animation and a practice
+// Setup 3/5 · Your private way in: the two gestures in the cover app, each with an animation and a practice
 //   card 1  the way in: tap the progress bar 3 times
 //   card 2  the hidden recording: hold the progress bar for 3 seconds
 import type { ReactNode } from 'react';
@@ -57,7 +57,7 @@ export default function WayInScreen() {
         </View>
       </Content>
       <Dock>
-        <Button onPress={() => go('signIn')}>Continue</Button>
+        <Button onPress={() => go('permissions')}>Continue</Button>
         <Hint>You can practise both again anytime in Settings.</Hint>
       </Dock>
     </Screen>
