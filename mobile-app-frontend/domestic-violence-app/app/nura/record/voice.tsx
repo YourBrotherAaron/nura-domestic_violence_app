@@ -1,6 +1,6 @@
 // Record · Voice note (the microphone really records, but the audio is not kept yet: see useMicRecorder)
 import { useEffect, useState } from 'react';
-import { Animated, Easing, Pressable, Text, View } from 'react-native';
+import { Animated, Easing, Platform, Pressable, Text, View } from 'react-native';
 
 import { TabScreen } from '@/nura/components';
 import { Content, Icon, Muted, Spacer, TopBar } from '@/nura/components/ui';
@@ -12,13 +12,21 @@ import { useNuraTheme } from '@/nura/theme/ThemeProvider';
 const BARS = [10, 18, 28, 20, 34, 44, 30, 40, 26, 36, 46, 32, 22, 38, 28, 16, 24, 12];
 const mmss = (s: number) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
 
+// One smooth wave (a sine) per loop, in small steps. It ends exactly where it starts, so the loop has no
+// visible seam. Each bar runs a bit behind the one before it, which makes the wave travel.
+const STEPS = Array.from({ length: 25 }, (_, i) => i / 24);
+const waveScale = (bar: number) => STEPS.map((t) => 0.75 + 0.25 * Math.cos(2 * Math.PI * (t - bar / 6)));
+
 function Waveform({ paused }: { paused: boolean }) {
   const { ui } = useNuraTheme();
   const [wave] = useState(() => new Animated.Value(0));
+  // made once: the screen renders 4 times a second for the timer, and the bars should not notice
+  const [scales] = useState(() => BARS.map((_, i) => wave.interpolate({ inputRange: STEPS, outputRange: waveScale(i) })));
   useEffect(() => {
     if (paused) return;
+    // No native driver on web: there the loop would play once and then freeze.
     const loop = Animated.loop(
-      Animated.timing(wave, { toValue: 1, duration: 1100, easing: Easing.inOut(Easing.ease), useNativeDriver: true }),
+      Animated.timing(wave, { toValue: 1, duration: 1400, easing: Easing.linear, useNativeDriver: Platform.OS !== 'web' }),
     );
     loop.start();
     return () => loop.stop();
@@ -26,20 +34,13 @@ function Waveform({ paused }: { paused: boolean }) {
 
   return (
     <View className="h-[52px] flex-row items-center gap-1" accessibilityElementsHidden>
-      {BARS.map((h, i) => {
-        const phase = (i % 6) / 6;
-        const scaleY = wave.interpolate({
-          inputRange: [0, phase, Math.min(1, phase + 0.5), 1],
-          outputRange: [0.6, 1, 0.5, 0.6],
-        });
-        return (
-          <Animated.View
-            key={i}
-            // sizes in style: className is not applied to an Animated.View on web
-            style={{ width: 4, height: h, borderRadius: 2, backgroundColor: ui.wave, opacity: 0.5, transform: [{ scaleY: paused ? 1 : scaleY }] }}
-          />
-        );
-      })}
+      {BARS.map((h, i) => (
+        <Animated.View
+          key={i}
+          // sizes in style: className is not applied to an Animated.View on web
+          style={{ width: 4, height: h, borderRadius: 2, backgroundColor: ui.wave, opacity: 0.5, transform: [{ scaleY: paused ? 1 : scales[i] }] }}
+        />
+      ))}
     </View>
   );
 }
