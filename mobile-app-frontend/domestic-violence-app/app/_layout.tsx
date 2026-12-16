@@ -11,12 +11,6 @@ import { useColorScheme } from '@/hooks/use-color-scheme';
 
 SplashScreen.preventAutoHideAsync();
 
-// SDK 58: `initialRouteName` was removed; `anchor` keeps login underneath the
-// launch screen in the stack, same as before.
-export const unstable_settings = {
-  anchor: 'login',
-};
-
 export default function RootLayout() {
   const colorScheme = useColorScheme();
   const [loaded] = useFonts({
@@ -39,17 +33,7 @@ export default function RootLayout() {
 
   return (
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack screenOptions={{ headerShown: false }}>
-        <Stack.Screen name="login" />
-        <Stack.Screen name="register" />
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="bloom" />
-        <Stack.Screen name="camera-evidence" options={{ headerShown: false, }} />
-        <Stack.Screen name="written-note" />
-        <Stack.Screen name="voice-note" />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-        <Stack.Screen name="appearance" options={{ presentation: 'card', title: 'Appearance' }}/>
-      </Stack>
+      <Stack screenOptions={{ headerShown: false }} />
       <StatusBar style="auto" />
     </ThemeProvider>
   );

@@ -38,7 +38,7 @@ function Camera() {
       <TopBar title="Photo or video" onBack={back} pill />
       {/* Room underneath, so the shutter is never hidden behind the floating nav */}
       <View style={{ paddingBottom: 16 + room }} className="flex-1 gap-3 pt-2">
-        {/* TODO: replace with <CameraView> from expo-camera (see the old camera-evidence screen) */}
+        {/* TODO: replace with <CameraView> from expo-camera (the old app's version: git show b1f22cc:./app/camera-evidence.tsx) */}
         <Placeholder label="Camera view" className="flex-1 rounded-none" />
         <View className="h-[68px] flex-row items-center justify-center gap-7">
           <ModeButton mode="Photo" active={mode === 'Photo'} onPress={() => setMode('Photo')} />

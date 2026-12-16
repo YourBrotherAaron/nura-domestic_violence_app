@@ -51,11 +51,11 @@ npm run lint
 
 | Path | Purpose |
 | --- | --- |
-| `app/` | Expo Router screens and tab routes. |
-| `components/` | Shared UI and evidence-specific components. |
-| `constants/` | Theme constants. |
+| `app/nura/` | Expo Router screens of the app. |
+| `nura/` | Components, theme, state and navigation for those screens. See [nura/README.md](nura/README.md). |
+| `app/spike/`, `components/spike-m3/`, `spike/` | Research spike: React Native Paper vs our own components. |
 | `hooks/` | Shared React hooks. |
-| `services/` | API client and domain service calls. |
+| `services/` | API client. Not connected to the new screens yet. |
 | `utils/` | Utility functions. |
 
 ## Notes

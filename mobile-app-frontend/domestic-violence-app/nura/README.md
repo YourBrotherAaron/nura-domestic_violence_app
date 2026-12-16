@@ -6,8 +6,8 @@ version of 7 Dec 2026. The screens live in `app/nura/`, everything they are buil
 
 ## How to open it
 
-- In development, the old login screen has a link: **Open the new Nura design (dev)**.
-- On web: go to `http://localhost:8081/nura`.
+- The app opens on it: `app/index.tsx` sends you to `/nura`.
+- On web: go to `http://localhost:8081`.
 - **Settings > Demo controls** (dev only) lets you switch the colour scheme and the nav bar tint live, show the
   failure screens, see every component and jump to any screen.
 
