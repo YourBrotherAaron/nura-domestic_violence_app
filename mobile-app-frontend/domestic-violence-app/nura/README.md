@@ -58,6 +58,8 @@ app/nura/
 4. **Every screen inside the app is a `<TabScreen tab="...">`**, so Hide (quick exit) is always in reach.
    Only setup, the cover app and the practices use a plain `<Screen>`.
 5. **When the final palette is chosen**, change `DEFAULT_SCHEME` in `theme/schemes.ts` (or edit the values there). Nothing else changes.
+6. **Don't switch `shadow-*` classes on and off.** It works on web but crashes on phones. Use a `boxShadow` style
+   instead, like `OPEN_CARD_SHADOW` in `components/ui/Card.tsx`.
 
 ## Which colour role is used where
 

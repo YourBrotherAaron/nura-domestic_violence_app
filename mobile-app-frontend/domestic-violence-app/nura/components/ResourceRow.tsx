@@ -1,7 +1,7 @@
-import { LayoutAnimation, Pressable, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 
 import type { Resource } from '@/nura/state/mock-data';
-import { Button, Chip, Icon, SkeletonLine, useInGroup } from './ui';
+import { Button, Chip, Expandable, Icon, OPEN_CARD_SHADOW, SkeletonLine, useInGroup } from './ui';
 
 /**
  * A place that can help. Tapping it opens it to say more about that place.
@@ -21,19 +21,16 @@ export function ResourceRow({
   onAction: () => void;
 }) {
   const inGroup = useInGroup();
-  const toggle = () => {
-    LayoutAnimation.configureNext(LayoutAnimation.create(300, 'easeOut', 'opacity'));
-    onToggle();
-  };
 
   return (
     <View
-      className={`w-full ${inGroup ? '' : `rounded-xl border bg-nura-surface ${open ? 'border-transparent shadow-md' : 'border-nura-outline-var'}`}`}>
+      style={open && !inGroup ? OPEN_CARD_SHADOW : undefined}
+      className={`w-full ${inGroup ? '' : `rounded-xl border bg-nura-surface ${open ? 'border-transparent' : 'border-nura-outline-var'}`}`}>
       <Pressable
         accessibilityRole="button"
         accessibilityState={{ expanded: open }}
         accessibilityHint={open ? undefined : `${resource.action}, opens more about ${resource.title}`}
-        onPress={toggle}
+        onPress={onToggle}
         className="min-h-[58px] flex-row items-center gap-3 px-3.5 py-2 active:bg-nura-container">
         <Icon name={resource.icon} role="primary" />
         <View className="flex-1 gap-0.5">
@@ -43,7 +40,7 @@ export function ResourceRow({
         {!open && <Chip variant="action">{resource.action}</Chip>}
         <Icon name={open ? 'expand-less' : 'expand-more'} role="onSurfaceVar" />
       </Pressable>
-      {open && (
+      <Expandable open={open}>
         <View className="gap-2 px-3.5 pb-3.5">
           {/* TODO: the real explanation per place */}
           <SkeletonLine width="90%" />
@@ -54,7 +51,7 @@ export function ResourceRow({
             {resource.action}
           </Button>
         </View>
-      )}
+      </Expandable>
     </View>
   );
 }

@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { LayoutAnimation, Pressable, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 
 import type { Entry } from '@/nura/state/mock-data';
-import { Icon, type IconName } from './ui';
+import { Expandable, Icon, OPEN_CARD_SHADOW, type IconName } from './ui';
 
 /**
  * "How this entry is protected" as a card that opens in place, like the cards on Resources:
@@ -16,18 +16,15 @@ export function ProtectionCard({ entry }: { entry: Entry }) {
     ['Time confirmed by', 'a trusted timestamp', 'verified'],
     ['Stored', 'Encrypted, not changed since saving', 'lock'],
   ];
-  const toggle = () => {
-    LayoutAnimation.configureNext(LayoutAnimation.create(300, 'easeOut', 'opacity'));
-    setOpen((o) => !o);
-  };
 
   return (
     <View
-      className={`w-full rounded-xl border bg-nura-surface ${open ? 'border-transparent shadow-md' : 'border-nura-outline-var'}`}>
+      style={open ? OPEN_CARD_SHADOW : undefined}
+      className={`w-full rounded-xl border bg-nura-surface ${open ? 'border-transparent' : 'border-nura-outline-var'}`}>
       <Pressable
         accessibilityRole="button"
         accessibilityState={{ expanded: open }}
-        onPress={toggle}
+        onPress={() => setOpen((o) => !o)}
         className="min-h-[58px] flex-row items-center gap-3 px-3.5 py-2">
         <Icon name="shield" role="primary" />
         <View className="flex-1 gap-0.5">
@@ -36,7 +33,7 @@ export function ProtectionCard({ entry }: { entry: Entry }) {
         </View>
         <Icon name={open ? 'expand-less' : 'expand-more'} role="onSurfaceVar" />
       </Pressable>
-      {open && (
+      <Expandable open={open}>
         <View className="gap-3 px-3.5 pb-4 pt-1">
           {facts.map(([label, value, icon]) => (
             <View key={label} className="gap-3">
@@ -53,7 +50,7 @@ export function ProtectionCard({ entry }: { entry: Entry }) {
             </View>
           ))}
         </View>
-      )}
+      </Expandable>
     </View>
   );
 }

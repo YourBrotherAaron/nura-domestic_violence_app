@@ -4,6 +4,12 @@ import { View } from 'react-native';
 import { strongCardVars, useNuraTheme } from '@/nura/theme/ThemeProvider';
 
 /**
+ * The shadow of a card that opens in place. Use it as a style, not as a `shadow-*` class: adding
+ * such a class after the first render crashes NativeWind on phones (not on web).
+ */
+export const OPEN_CARD_SHADOW = { boxShadow: '0px 4px 6px -1px rgba(0, 0, 0, 0.1), 0px 2px 4px -2px rgba(0, 0, 0, 0.1)' };
+
+/**
  * Container for a block of content.
  *  default   surface with a subtle border
  *  strong    tinted with the highlight role, for the one card that matters most on a screen

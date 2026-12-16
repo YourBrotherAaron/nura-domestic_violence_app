@@ -1,6 +1,7 @@
 // Generic building blocks. They only know about colour roles, nothing about Nura's content.
 export { Button, type ButtonSize, type ButtonVariant } from './Button';
-export { Card } from './Card';
+export { Card, OPEN_CARD_SHADOW } from './Card';
+export { Expandable } from './Expandable';
 export { Checkbox, CloudDone, SuccessCheck } from './Checkbox';
 export { Chip, type ChipVariant } from './Chip';
 export { ENTRY_ICONS, Icon, type IconName } from './Icon';
