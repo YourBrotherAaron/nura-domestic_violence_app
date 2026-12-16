@@ -35,7 +35,7 @@ function Camera() {
 
   return (
     <>
-      <TopBar title="Photo or video" onBack={back} pill />
+      <TopBar title="Photo or video" onBack={back} />
       {/* Room underneath, so the shutter is never hidden behind the floating nav */}
       <View style={{ paddingBottom: 16 + room }} className="flex-1 gap-3 pt-2">
         {/* TODO: replace with <CameraView> from expo-camera (the old app's version: git show b1f22cc:./app/camera-evidence.tsx) */}

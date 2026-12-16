@@ -15,7 +15,7 @@ export default function WriteNoteScreen() {
 
   return (
     <TabScreen tab="Home">
-      <TopBar title="Write a note" onBack={back} pill />
+      <TopBar title="Write a note" onBack={back} />
       <Content>
         <Card strong>
           <SectionLabel>Date and time</SectionLabel>

@@ -61,7 +61,7 @@ export default function VoiceNoteScreen() {
 
   return (
     <TabScreen tab="Home">
-      <TopBar title="Voice note" onBack={back} pill />
+      <TopBar title="Voice note" onBack={back} />
       <Content center scroll={false}>
         <Spacer />
         <View className="flex-row items-center gap-1.5 rounded-full border border-nura-outline px-2.5 py-0.5">

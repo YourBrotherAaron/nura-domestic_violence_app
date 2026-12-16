@@ -9,8 +9,8 @@ export default function HiddenBehindScreen() {
   const { coverApp } = useNura();
   return (
     <TabScreen tab="Settings">
-      <TopBar title="Hidden behind" onBack={back} pill />
-      <Content>
+      <TopBar title="Hidden behind" onBack={back} />
+      <Content aboveDock>
         <Card strong>
           <Muted>Anyone who opens Nura will only see {coverApp}.</Muted>
         </Card>

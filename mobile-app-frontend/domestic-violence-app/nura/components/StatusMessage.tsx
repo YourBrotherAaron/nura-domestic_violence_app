@@ -30,7 +30,7 @@ export function StatusMessage({
 }) {
   return (
     <TabScreen tab="Home">
-      <TopBar title={topTitle} onBack={back} pill />
+      <TopBar title={topTitle} onBack={back} />
       <Content center>
         <Spacer />
         <Icon name={icon} size={84} role="onPrimaryContainer" />

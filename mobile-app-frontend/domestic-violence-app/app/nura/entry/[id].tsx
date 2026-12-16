@@ -17,8 +17,7 @@ export default function EntryScreen() {
 
   return (
     <TabScreen tab="Record">
-      {/* The Back pill, like the other screens below a tab: more contrast than a bare arrow */}
-      <TopBar title="Your record" onBack={back} pill />
+      <TopBar title="Your record" onBack={back} />
       <Content>
         <View className="flex-row flex-wrap items-center gap-2">
           <Chip>Saved</Chip>

@@ -30,8 +30,8 @@ export const useOverlayRoom = () => useContext(OverlayRoom);
 
 /**
  * Back as an off-white pill with an outline, so it stands out from the screen behind it.
- * Used on the screens under a tab (entry details, the add-to-record flows, failures) and on
- * the practices. The outline meets WCAG's 3:1 for controls in every scheme.
+ * The only Back button in the app: setup, the screens under a tab and the practices all use it.
+ * The outline meets WCAG's 3:1 for controls in every scheme.
  */
 export function BackPill({ onPress }: { onPress: () => void }) {
   return (
@@ -41,28 +41,18 @@ export function BackPill({ onPress }: { onPress: () => void }) {
       accessibilityLabel="Back"
       hitSlop={6}
       style={{ boxShadow: '0px 1px 2px rgba(0, 0, 0, 0.08)' }}
-      className="h-9 flex-row items-center gap-1 self-start rounded-full border border-nura-outline bg-nura-surface pl-2 pr-3.5 active:bg-nura-container">
+      className="h-9 flex-row items-center gap-1 rounded-full border border-nura-outline bg-nura-surface pl-2 pr-3.5 active:bg-nura-container">
       <Icon name="arrow-back" size={20} />
       <Text className="font-manrope-medium text-[13px] text-nura-on-surface">Back</Text>
     </Pressable>
   );
 }
 
-/** `pill` shows Back as a BackPill instead of the plain arrow. Without a title the bar only holds Back. */
-export function TopBar({ title, onBack, right, pill }: { title?: string; onBack?: () => void; right?: ReactNode; pill?: boolean }) {
+/** With `onBack` it starts with the BackPill. Without a title the bar only holds Back. */
+export function TopBar({ title, onBack, right }: { title?: string; onBack?: () => void; right?: ReactNode }) {
   return (
     <View className="min-h-[64px] w-full flex-row items-center gap-2.5 px-4">
-      {onBack && pill && <BackPill onPress={onBack} />}
-      {onBack && !pill && (
-        <Pressable
-          onPress={onBack}
-          accessibilityRole="button"
-          accessibilityLabel="Back"
-          hitSlop={8}
-          className="-ml-2 h-10 w-10 items-center justify-center rounded-full active:bg-nura-container-high">
-          <Icon name="keyboard-backspace" />
-        </Pressable>
-      )}
+      {onBack && <BackPill onPress={onBack} />}
       <Text accessibilityRole="header" className="flex-1 font-manrope text-[22px] text-nura-on-surface">
         {title ?? ''}
       </Text>
