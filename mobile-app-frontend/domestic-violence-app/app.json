@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Domestic Violence App",
+    "name": "Bloom",
     "slug": "domestic-violence-app",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -50,8 +50,16 @@
       [
         "expo-audio",
         {
-          "microphonePermission": "Allow Nura to record audio evidence.",
+          "microphonePermission": "Used for voice notes.",
           "enableBackgroundRecording": false
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Used for photos and videos.",
+          "microphonePermission": "Used for voice notes.",
+          "barcodeScannerEnabled": false
         }
       ],
       "expo-video"
