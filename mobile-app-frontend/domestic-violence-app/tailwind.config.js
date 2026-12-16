@@ -27,6 +27,8 @@ module.exports = {
     "./components/**/*.{js,jsx,ts,tsx}",
     "./nura/**/*.{js,jsx,ts,tsx}",
   ],
+  // 'class' stops NativeWind crashing on web ("Cannot manually set color scheme").
+  darkMode: 'class',
   presets: [require('nativewind/preset')],
   theme: {
     extend: {

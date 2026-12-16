@@ -7,15 +7,30 @@
  *
  * The timings are the prototype's CSS keyframes, as fractions of the 7 s loop.
  */
-import { useEffect, useState } from 'react';
-import { AccessibilityInfo, Animated, Easing } from 'react-native';
+import { useEffect, useState, type ComponentType } from 'react';
+import { AccessibilityInfo, Animated, Easing, Platform } from 'react-native';
 import Svg, { Circle, ClipPath, Defs, G, Line, Rect, Text as SvgText } from 'react-native-svg';
 
 import { useNuraTheme } from '@/nura/theme/ThemeProvider';
 
 const LOOP_MS = 7000;
-const AnimatedG = Animated.createAnimatedComponent(G);
-const AnimatedCircle = Animated.createAnimatedComponent(Circle);
+
+/**
+ * Web only: keeps two props off the DOM element, because React warns about them there.
+ * `collapsable` is added by Animated and only means something on native; `translateY` is
+ * passed on as the standard svg `transform` instead. Native gets the component unchanged.
+ */
+function forWeb<P extends object>(Shape: ComponentType<P>): ComponentType<P> {
+  if (Platform.OS !== 'web') return Shape;
+  return function WebSafeShape(props: P) {
+    const { collapsable, translateY, ...rest } = props as P & { collapsable?: boolean; translateY?: number };
+    const move = translateY == null ? null : { transform: `translate(0 ${translateY})` };
+    return <Shape {...(rest as unknown as P)} {...move} />;
+  };
+}
+
+const AnimatedG = Animated.createAnimatedComponent(forWeb(G));
+const AnimatedCircle = Animated.createAnimatedComponent(forWeb(Circle));
 
 // Progress ring in the drawing: centre (56, 67), radius 9, so its length is 2πr ≈ 56.5. Drawn 4 of 6 done.
 const RING = 56.5;
