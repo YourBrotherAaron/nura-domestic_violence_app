@@ -1,5 +1,6 @@
-// Tab · Record ("Your record"): every entry, grouped per event (or an empty state)
-// People see incidents as "events": the word "incident" was unclear in both test rounds.
+// Tab · Saved ("What you've saved"): every entry, grouped per incident (or an empty state)
+// From user testing: "record", "event" and "incident" confused people. A group has no name on screen, only its
+// place and date ("Kitchen · Tue 6 Oct"), and "entry" is the one term we use.
 import { Text, View } from 'react-native';
 
 import { EntryRow, SummaryCard, TabScreen } from '@/nura/components';
@@ -10,8 +11,8 @@ import { useNura } from '@/nura/state/NuraProvider';
 
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
-/** Groups entries by event in order of first appearance, with "Not grouped yet" last. */
-function groupByEvent(entries: Entry[]) {
+/** Groups entries by incident in order of first appearance, with the ungrouped ones ("Other entries") last. */
+function groupByIncident(entries: Entry[]) {
   const groups: [string | null, Entry[]][] = [];
   for (const e of entries) {
     const group = groups.find(([name]) => name === e.incident);
@@ -22,7 +23,7 @@ function groupByEvent(entries: Entry[]) {
 }
 
 /** Before anything is added: the summary card and faint empty rows show where entries will go. */
-function EmptyRecord() {
+function EmptySaved() {
   return (
     <>
       {/* The cloud has no check yet: nothing is saved. It gets the check with the first entry. */}
@@ -50,28 +51,27 @@ function EmptyRecord() {
   );
 }
 
-export default function RecordScreen() {
+export default function SavedTabScreen() {
   const { entries } = useNura();
-  const events = new Set(entries.map((e) => e.incident).filter(Boolean)).size;
 
   return (
-    <TabScreen tab="Record">
-      <TopBar title="Your record" />
+    <TabScreen tab="Saved">
+      <TopBar title="What you've saved" />
       <Content>
         {entries.length === 0 ? (
-          <EmptyRecord />
+          <EmptySaved />
         ) : (
           <>
             <SummaryCard
-              title={`${plural(entries.length, 'entry', 'entries')} · ${plural(events, 'event', 'events')}`}
+              title={plural(entries.length, 'entry', 'entries')}
               line="Safely saved online, not on this phone"
-              sub={`${plural(entries.length, 'entry', 'entries')} · since 1 Oct`}
+              sub="Since 1 Oct"
             />
-            {groupByEvent(entries).map(([event, items]) => (
-              <View key={event ?? 'none'} className="gap-2.5">
+            {groupByIncident(entries).map(([incident, items]) => (
+              <View key={incident ?? 'none'} className="gap-2.5">
                 <View className="flex-row items-baseline justify-between">
                   <Body strong className="text-[12px]">
-                    {event ?? 'Not grouped yet'}
+                    {incident ?? 'Other entries'}
                   </Body>
                   <Muted>{plural(items.length, 'entry', 'entries')}</Muted>
                 </View>

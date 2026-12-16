@@ -50,7 +50,7 @@ export type SchemeId = 'none' | 'recommended' | 'experimental';
  * overrides some of them, like the prototype does in index.css.
  */
 export type ComponentColors = {
-  /** the summary card at the top of Home and Record (elevated, light green tint) */
+  /** the summary card at the top of Home and Saved (elevated, light green tint) */
   summary: string;
   /** the "Saved" chip */
   chipBg: string;

@@ -8,7 +8,7 @@ import { Icon, type IconName } from './ui';
 
 const TABS: { tab: Tab; icon: IconName }[] = [
   { tab: 'Home', icon: 'home' },
-  { tab: 'Record', icon: 'list-alt' },
+  { tab: 'Saved', icon: 'list-alt' },
   { tab: 'Resources', icon: 'volunteer-activism' },
   { tab: 'Settings', icon: 'settings' },
 ];

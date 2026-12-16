@@ -42,10 +42,10 @@ app/nura/
   setup/way-in.tsx      setup 3: your private way in (tap 3x) and the hidden recording (hold 3 s)
   setup/permissions.tsx setup 4: allow the microphone and the camera
   sign-in.tsx           setup 5: sign in
-  home.tsx case.tsx resources.tsx settings.tsx      the 4 tabs (case.tsx is the Record tab)
+  home.tsx case.tsx resources.tsx settings.tsx      the 4 tabs (case.tsx is the Saved tab)
   hidden-behind.tsx     change the cover app, opened from Settings
   record/               note, voice, camera, saved, not-saved, mic-denied, camera-denied
-  entry/[id].tsx        one entry in the record
+  entry/[id].tsx        one saved entry
   cover.tsx             the cover app shown after Hide (tap the ring 3x / hold it 3 s)
   practice/tap.tsx      practice the way in
   practice/hold.tsx     practice the hidden recording
@@ -73,7 +73,7 @@ app/nura/
 | Button danger (Call 112) | error | on-error |
 | Card | surface | border outline-var |
 | Card strong / selected row | highlight | selected border primary |
-| Summary card (Home, Record) | highlight mixed 60% with surface, shadow | |
+| Summary card (Home, Saved) | highlight mixed 60% with surface, shadow | |
 | List group | surface | border outline-var, dividers outline-var |
 | Filled row | container | |
 | Text field | transparent | border outline, focus action-ink |
@@ -102,7 +102,7 @@ When you change a colour in `schemes.ts`, run it again.
 ## Still to connect (search for `TODO`)
 
 - Sign in and saving entries through `services/api.ts`
-- Real camera (`expo-camera`)
+- Taking the photo or video: the camera view is live, but the shutter does not capture anything yet
 - Keeping the audio: the microphone records, but the file is deleted on Stop (`hooks/useMicRecorder.ts`). Playback too
 - Password reset ("Forgot password?") and the real explanation per place on Resources
 - The glass nav has no blur yet (it would need `expo-blur`); it is tinted, not frosted

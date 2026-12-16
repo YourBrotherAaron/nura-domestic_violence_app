@@ -25,7 +25,7 @@ export default function SavedScreen() {
           Saved
         </Text>
         <Text className="w-[240px] text-center font-manrope text-[13px] text-nura-on-surface-var">
-          {savedAt}. Saved online, encrypted. You can find it under Record.
+          {savedAt}. Saved online, encrypted. You can find it under Saved.
         </Text>
         <Spacer />
         {/* Add another reopens the same kind of capture */}

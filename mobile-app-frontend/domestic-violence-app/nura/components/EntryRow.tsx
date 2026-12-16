@@ -5,7 +5,7 @@ import { View } from 'react-native';
 import { Chevron, Chip, ENTRY_ICONS, ListRow } from './ui';
 
 /**
- * A saved entry in Home's "Recent" list and on Record. Opens the entry details.
+ * A saved entry in Home's "Recent" list and on Saved. Opens the entry details.
  * It starts with the same icon as the button that made this kind of entry; the arrow says the
  * row opens something (in a group card the row has no card of its own to look tappable).
  */

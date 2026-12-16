@@ -1,4 +1,4 @@
-// Record · One entry, with how it is protected
+// Saved · One entry, with how it is protected
 import { useLocalSearchParams } from 'expo-router';
 import { Pressable, Text, View } from 'react-native';
 
@@ -16,13 +16,14 @@ export default function EntryScreen() {
   if (!entry) return null;
 
   return (
-    <TabScreen tab="Record">
-      <TopBar title="Your record" onBack={back} />
+    <TabScreen tab="Saved">
+      <TopBar title="What you've saved" onBack={back} />
       <Content>
         <View className="flex-row flex-wrap items-center gap-2">
           <Chip>Saved</Chip>
           <Muted>
-            {entry.incident ?? 'Not grouped yet'} · {entryWhen(entry)}
+            {entry.incident ? `${entry.incident} · ` : ''}
+            {entryWhen(entry)}
           </Muted>
         </View>
 

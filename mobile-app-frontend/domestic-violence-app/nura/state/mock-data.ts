@@ -13,7 +13,7 @@ export type Entry = {
   /** extra info shown after the time, e.g. "3 min" */
   extra?: string;
   /** the incident this entry is linked to, or null when not grouped yet.
-   *  People see incidents as "events": the word "incident" was unclear in both test rounds. */
+   *  Never call it an "incident" or "event" on screen: both confused people in testing. */
   incident: string | null;
 };
 
@@ -36,7 +36,11 @@ export const DEMO_ENTRIES: Entry[] = [
 export const formatNow = () =>
   new Date().toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 
-export const entryWhen = (e: Entry) => `${e.day}, ${e.time}${e.extra ? ` · ${e.extra}` : ''}`;
+/** 'Added Sat 10 Oct, 19:12'. "Added", because the date above a group is when it happened, not when it was saved. */
+export const entryWhen = (e: Entry) => {
+  const day = e.day === 'Today' || e.day === 'Yesterday' ? e.day.toLowerCase() : e.day;
+  return `Added ${day}, ${e.time}${e.extra ? ` · ${e.extra}` : ''}`;
+};
 
 /** Everyday apps Nura can disguise itself as. */
 export const COVER_APPS = [

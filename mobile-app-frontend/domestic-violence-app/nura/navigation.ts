@@ -3,7 +3,7 @@
  * screens need. Screens call these helpers instead of hard-coding paths.
  *
  *  Setup:   welcome -> disguise -> way-in (+ both practices) -> permissions -> sign-in -> home
- *  Tabs:    Home | Record | Resources | Settings   (+ Hide -> cover app)
+ *  Tabs:    Home | Saved | Resources | Settings   (+ Hide -> cover app)
  *  Add:     home -> note | voice | camera -> saved (or not-saved / mic-denied / camera-denied)
  *  Hidden:  cover app (tap ring 3x -> home, or the voice note while one is recording;
  *                      hold ring 3s -> hidden recording)
@@ -39,12 +39,12 @@ export const ROUTES = {
 } as const;
 
 export type RouteName = keyof typeof ROUTES;
-// The Record tab's screen is still called `case` in the code (app/nura/case.tsx).
-export type Tab = 'Home' | 'Record' | 'Resources' | 'Settings';
+// The Saved tab's screen is still called `case` in the code (app/nura/case.tsx).
+export type Tab = 'Home' | 'Saved' | 'Resources' | 'Settings';
 
 export const TAB_ROUTES: Record<Tab, RouteName> = {
   Home: 'home',
-  Record: 'case',
+  Saved: 'case',
   Resources: 'resources',
   Settings: 'settings',
 };

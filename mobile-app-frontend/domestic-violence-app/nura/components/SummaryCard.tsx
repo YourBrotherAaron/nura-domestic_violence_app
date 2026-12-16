@@ -3,7 +3,7 @@ import { Text, View } from 'react-native';
 import { Card, CloudDone, Muted } from './ui';
 
 /**
- * The card at the top of Home and Record: a cloud (the entries are saved online, so deleting
+ * The card at the top of Home and Saved: a cloud (the entries are saved online, so deleting
  * the app does not delete them), a title and up to two lines.
  * `empty` draws the cloud without its check: nothing is saved yet.
  */

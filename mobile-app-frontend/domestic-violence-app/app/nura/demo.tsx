@@ -36,7 +36,7 @@ const JUMPS: [RouteName, string][] = [
   ['signIn', 'Sign in'],
   ['cover', 'Cover app (quick exit)'],
   ['home', 'Home'],
-  ['case', 'Record'],
+  ['case', 'Saved'],
   ['resources', 'Resources'],
   ['settings', 'Settings'],
 ];
@@ -120,7 +120,7 @@ export default function DemoScreen() {
               clearEntries();
               startFresh('case');
             }}>
-            Record, empty
+            Saved, empty
           </Chip>
         </View>
 

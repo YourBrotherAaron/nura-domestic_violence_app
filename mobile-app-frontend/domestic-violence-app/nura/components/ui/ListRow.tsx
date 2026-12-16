@@ -9,7 +9,7 @@ export const useInGroup = () => useContext(InGroup);
 
 /**
  * One card with its rows inside, like an inset grouped list (iOS Settings, the Material 3 list
- * in a card). Used for Home's Recent, each event on Record, each kind of help on Resources and
+ * in a card). Used for Home's Recent, each incident on Saved, each kind of help on Resources and
  * each section on Settings. A thin divider between rows starts at the text, not the icon.
  */
 export function ListGroup({ children }: { children: ReactNode }) {

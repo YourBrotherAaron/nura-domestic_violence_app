@@ -36,7 +36,7 @@ export const CONTRAST_PAIRS: ContrastPair[] = [
   { label: 'Muted text in cards and rows', fg: 'onSurfaceVar', bg: 'surface', kind: 'text' },
   { label: 'Text in strong cards', fg: 'onSurface', bg: 'highlight', kind: 'text' },
   { label: 'Muted text in strong cards', fg: 'onSurfaceVar', fgUi: 'strongMuted', bg: 'highlight', kind: 'text' },
-  { label: 'Text on the summary card (Home, Record)', fg: 'onSurface', bg: 'highlight', bgUi: 'summary', kind: 'text' },
+  { label: 'Text on the summary card (Home, Saved)', fg: 'onSurface', bg: 'highlight', bgUi: 'summary', kind: 'text' },
   { label: 'Active tab label (nav lens)', fg: 'onPrimaryContainer', bg: 'primaryContainer', kind: 'text' },
   { label: 'Primary button label', fg: 'onAction', bg: 'action', kind: 'text' },
   { label: 'Secondary button label', fg: 'actionInk', bg: 'bg', kind: 'text' },

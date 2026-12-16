@@ -13,7 +13,7 @@ export const OPEN_CARD_SHADOW = { boxShadow: '0px 4px 6px -1px rgba(0, 0, 0, 0.1
  * Container for a block of content.
  *  default   surface with a subtle border
  *  strong    tinted with the highlight role, for the one card that matters most on a screen
- *  elevated  the summary card at the top of Home and Record: no border, lifted by a shadow,
+ *  elevated  the summary card at the top of Home and Saved: no border, lifted by a shadow,
  *            in a light green tint (the lighter grey in the dark scheme)
  */
 export function Card({
