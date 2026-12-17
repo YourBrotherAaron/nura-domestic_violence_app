@@ -77,7 +77,8 @@ const showFrom = (t: Animated.Value, on: number) =>
 
 /** The phone and the cover app on it, shared by both drawings. */
 function CoverPhone({ cover }: { cover: string }) {
-  const { colors: c, ui, coverBackdrop } = useNuraTheme();
+  const { colors: c, ui, coverBackdrop, coverDesign } = useNuraTheme();
+  const grouped = coverDesign === 'nura';
   const rows = [50, 67, 84, 101, 118];
   return (
     <>
@@ -106,15 +107,20 @@ function CoverPhone({ cover }: { cover: string }) {
       </SvgText>
       <Rect x={72} y={RY - 6} width={38} height={4} rx={2} fill={c.outlineVar} />
       <Rect x={72} y={RY + 2} width={26} height={3} rx={1.5} fill={c.containerHigh} />
-      <Rect x={40} y={50} width={80} height={85} rx={6} fill={c.surface} stroke={c.outlineVar} strokeWidth={1.2} />
-      {rows.map((y, i) => (
-        <G key={y}>
-          {i > 0 && <Line x1={55} y1={y} x2={116} y2={y} stroke={c.outlineVar} strokeWidth={0.8} />}
-          <Circle cx={48} cy={y + 8.5} r={3} fill={c.primary} />
-          <Rect x={55} y={y + 7} width={[34, 40, 26, 30, 36][i]} height={3} rx={1.5} fill={c.onSurfaceVar} />
-          <Rect x={108} y={y + 5.5} width={6} height={6} rx={1} fill={i < 4 ? c.primary : 'none'} stroke={i < 4 ? c.primary : c.onSurfaceVar} strokeWidth={1} />
-        </G>
-      ))}
+      {/* the habits: one card with dividers and square checks (A), or a card each with round checks (B) */}
+      {grouped && <Rect x={40} y={50} width={80} height={85} rx={6} fill={c.surface} stroke={c.outlineVar} strokeWidth={1.2} />}
+      {rows.map((y, i) => {
+        const check = { fill: i < 4 ? c.primary : 'none', stroke: i < 4 ? c.primary : c.onSurfaceVar, strokeWidth: 1 };
+        return (
+          <G key={y}>
+            {!grouped && <Rect x={40} y={y + 1} width={80} height={15} rx={5} fill={c.surface} stroke={c.outlineVar} strokeWidth={1} />}
+            {grouped && i > 0 && <Line x1={55} y1={y} x2={116} y2={y} stroke={c.outlineVar} strokeWidth={0.8} />}
+            <Circle cx={48} cy={y + 8.5} r={3} fill={c.primary} />
+            <Rect x={55} y={y + 7} width={[34, 40, 26, 30, 36][i]} height={3} rx={1.5} fill={c.onSurfaceVar} />
+            {grouped ? <Rect x={108} y={y + 5.5} width={6} height={6} rx={1} {...check} /> : <Circle cx={111} cy={y + 8.5} r={3.2} {...check} />}
+          </G>
+        );
+      })}
       <Line x1={31} y1={186} x2={129} y2={186} stroke={c.containerHigh} strokeWidth={1} />
       {[43, 68, 92, 117].map((x, i) => (
         <Rect key={x} x={x - 3.5} y={193} width={7} height={7} rx={2} fill={i === 0 ? c.onSurface : 'none'} stroke={c.onSurface} strokeWidth={1} />

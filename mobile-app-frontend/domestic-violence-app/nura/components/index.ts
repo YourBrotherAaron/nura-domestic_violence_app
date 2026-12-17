@@ -3,6 +3,7 @@ export { AddEntryActions } from './AddEntryActions';
 export { BottomNav } from './BottomNav';
 export { ContrastCheck } from './ContrastCheck';
 export { CoverAppHome } from './cover/CoverAppHome';
+export { CoverTabs } from './cover/CoverTabs';
 export { CoverAppPicker } from './CoverAppPicker';
 export { EmergencyCard } from './EmergencyCard';
 export { EntryRow } from './EntryRow';

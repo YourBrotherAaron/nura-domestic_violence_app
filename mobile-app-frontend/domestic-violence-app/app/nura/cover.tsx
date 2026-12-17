@@ -8,7 +8,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { CoverAppHome } from '@/nura/components';
 import { checkPermission } from '@/nura/hooks/usePermission';
 import { useTripleTap } from '@/nura/hooks/useTripleTap';
-import { startFresh } from '@/nura/navigation';
+import { go, startFresh } from '@/nura/navigation';
 import { recordedSeconds, useNura } from '@/nura/state/NuraProvider';
 
 export default function CoverAppScreen() {
@@ -31,6 +31,7 @@ export default function CoverAppScreen() {
       topInset={insets.top}
       onRingPress={taps.tap}
       onRingLongPress={startHiddenRecording}
+      onSettings={() => go('coverSettings')}
       focus={recording && { seconds: () => recordedSeconds(recording), running: recording.since !== null }}
     />
   );

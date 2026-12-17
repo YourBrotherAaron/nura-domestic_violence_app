@@ -1,17 +1,15 @@
 // The cover app, look B · Figma style: close to the teammate's design (separate habit cards, round
-// checks, habits with their own colour), in the app's colours. Kept to compare with A; if A stays,
-// delete this file, HABIT_COLORS and the coverDesign switch.
+// checks, habits with their own colour), in the app's colours. The default.
 import { useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { NOT_IN_DEMO, type Habit } from '@/nura/state/mock-data';
+import type { Habit } from '@/nura/state/mock-data';
 import { useNura } from '@/nura/state/NuraProvider';
 import { HABIT_COLORS, withAlpha, type HabitColor } from '@/nura/theme/schemes';
 import { useNuraTheme } from '@/nura/theme/ThemeProvider';
 import { Button, Icon, IconButton, TextField } from '../ui';
+import { CoverTabs } from './CoverTabs';
 import {
-  COVER_TABS,
   DAYS,
   FocusLine,
   greeting,
@@ -27,10 +25,9 @@ import {
 const ROW_HEIGHT = 58;
 const ROW_GAP = 8;
 
-export function FigmaHome({ ring, focus, onAdd, topInset }: CoverHomeProps) {
-  const { habits, toggleHabit, showToast } = useNura();
+export function FigmaHome({ ring, focus, onAdd, onTab, topInset }: CoverHomeProps) {
+  const { habits, toggleHabit } = useNura();
   const { colors, ui, coverBackdrop } = useNuraTheme();
-  const insets = useSafeAreaInsets();
   const done = habits.filter((h) => h.done).length;
   const backdrop = coverBackdrop === 'on' ? ui.coverBackdrop : undefined;
   const headerText = { color: backdrop ? colors.onPrimaryContainer : colors.onSurfaceVar };
@@ -88,32 +85,7 @@ export function FigmaHome({ ring, focus, onAdd, topInset }: CoverHomeProps) {
         </View>
       </View>
 
-      <View style={{ paddingBottom: Math.max(insets.bottom, 12) }} className="px-4">
-        <View
-          accessibilityRole="tablist"
-          style={{ boxShadow: ui.glassShadow }}
-          className="flex-row rounded-full border border-nura-outline-var bg-nura-surface p-1">
-          {COVER_TABS.map(({ tab, icon }) => {
-            const on = tab === 'Home';
-            return (
-              <Pressable
-                key={tab}
-                accessibilityRole="tab"
-                accessibilityState={{ selected: on }}
-                onPress={() => !on && showToast(NOT_IN_DEMO)}
-                style={on ? { backgroundColor: colors.primaryContainer, borderWidth: 1, borderColor: withAlpha(colors.primary, 0.35) } : undefined}
-                className="min-h-[50px] flex-1 items-center justify-center rounded-full pb-[5px] pt-1">
-                <Icon name={icon} role={on ? 'onPrimaryContainer' : 'onSurface'} />
-                <Text
-                  numberOfLines={1}
-                  className={`font-manrope-medium text-[12px] ${on ? 'text-nura-on-primary-container' : 'text-nura-on-surface'}`}>
-                  {tab}
-                </Text>
-              </Pressable>
-            );
-          })}
-        </View>
-      </View>
+      <CoverTabs active="Home" onTab={onTab} />
     </>
   );
 }

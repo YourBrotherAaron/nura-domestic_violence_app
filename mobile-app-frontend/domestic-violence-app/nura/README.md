@@ -48,6 +48,7 @@ app/nura/
   entry/[id].tsx        one saved entry
   cover.tsx             the cover app shown after Hide (tap the ring 3x / hold it 3 s);
                         while recording it shows an orange ring and a "Focus session" timer
+  cover-settings.tsx    the cover app's own Settings: never mentions or links to Nura
   practice/tap.tsx      practice the way in
   practice/hold.tsx     practice the hidden recording
   demo.tsx              demo controls (dev only)

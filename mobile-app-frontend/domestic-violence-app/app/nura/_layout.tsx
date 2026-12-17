@@ -11,7 +11,7 @@ import { NuraProvider, useNura } from '@/nura/state/NuraProvider';
 import { NuraThemeProvider } from '@/nura/theme/ThemeProvider';
 
 // Tabs and the hidden screens swap without a slide, like a tab bar would.
-const NO_ANIMATION = ['home', 'case', 'resources', 'settings', 'cover'];
+const NO_ANIMATION = ['home', 'case', 'resources', 'settings', 'cover', 'cover-settings'];
 
 function NuraStack() {
   const { toast } = useNura();

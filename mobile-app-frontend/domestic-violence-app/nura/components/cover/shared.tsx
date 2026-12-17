@@ -4,7 +4,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import type { Habit } from '@/nura/state/mock-data';
 import { useNuraTheme } from '@/nura/theme/ThemeProvider';
-import { Icon, type IconName } from '../ui';
+import { Icon } from '../ui';
+import type { CoverTab } from './CoverTabs';
 
 /** What the two looks of the cover app share. */
 
@@ -16,17 +17,10 @@ export type CoverHomeProps = {
   ring: ReactNode;
   focus?: FocusSession | null;
   onAdd: () => void;
+  onTab: (tab: CoverTab) => void;
   topInset: number;
 };
 export type NewHabitProps = { onClose: () => void; onSave: (habit: Habit) => void };
-
-export type CoverTab = 'Home' | 'Insights' | 'Journal' | 'Settings';
-export const COVER_TABS: { tab: CoverTab; icon: IconName }[] = [
-  { tab: 'Home', icon: 'home' },
-  { tab: 'Insights', icon: 'bar-chart' },
-  { tab: 'Journal', icon: 'book' },
-  { tab: 'Settings', icon: 'settings' },
-];
 
 export const greeting = () => {
   const hour = new Date().getHours();

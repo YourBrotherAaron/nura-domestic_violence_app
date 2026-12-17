@@ -23,6 +23,8 @@ type Recording = {
   hidden: boolean;
 };
 
+type CoverSettings = { reminder: boolean; weeklySummary: boolean };
+
 type NuraState = {
   entries: Entry[];
   addEntry: (kind: EntryKind, seconds?: number) => void;
@@ -36,6 +38,10 @@ type NuraState = {
   toggleHabit: (index: number) => void;
   /** newest first, like the entries */
   addHabit: (habit: Habit) => void;
+  clearHabitChecks: () => void;
+  /** the cover app's own settings */
+  coverSettings: CoverSettings;
+  setCoverSettings: (change: Partial<CoverSettings>) => void;
 
   /** set once round 1 of a practice is done, so its setup card stays marked */
   practiced: { tap: boolean; hold: boolean };
@@ -80,6 +86,7 @@ export function NuraProvider({ children }: { children: ReactNode }) {
   const [entries, setEntries] = useState<Entry[]>(DEMO_ENTRIES);
   const [coverApp, setCoverApp] = useState('Bloom');
   const [habits, setHabits] = useState<Habit[]>(HABITS);
+  const [coverSettings, setCoverSettings] = useState<CoverSettings>({ reminder: false, weeklySummary: false });
   const [practiced, setPracticed] = useState({ tap: false, hold: false });
   const [simulate, setSimulate] = useState<SimulatedFailure>('off');
   const [recording, setRecording] = useState<Recording | null>(null);
@@ -175,6 +182,9 @@ export function NuraProvider({ children }: { children: ReactNode }) {
       habits,
       toggleHabit: (index) => setHabits((cur) => cur.map((h, i) => (i === index ? { ...h, done: !h.done } : h))),
       addHabit: (habit) => setHabits((cur) => [habit, ...cur]),
+      clearHabitChecks: () => setHabits((cur) => cur.map((h) => ({ ...h, done: false }))),
+      coverSettings,
+      setCoverSettings: (change) => setCoverSettings((cur) => ({ ...cur, ...change })),
       practiced,
       markPracticed: (which) => setPracticed((p) => ({ ...p, [which]: true })),
       simulate,
@@ -188,7 +198,7 @@ export function NuraProvider({ children }: { children: ReactNode }) {
       toast,
       showToast,
     }),
-    [entries, addEntry, coverApp, habits, practiced, simulate, takeFailure, recording, startRecording, pauseRecording, resumeRecording, stopRecording, toast, showToast],
+    [entries, addEntry, coverApp, habits, coverSettings, practiced, simulate, takeFailure, recording, startRecording, pauseRecording, resumeRecording, stopRecording, toast, showToast],
   );
 
   return <NuraContext.Provider value={value}>{children}</NuraContext.Provider>;

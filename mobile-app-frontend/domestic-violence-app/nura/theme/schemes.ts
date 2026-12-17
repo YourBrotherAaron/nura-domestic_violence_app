@@ -240,7 +240,7 @@ export const DEFAULT_COVER_BACKDROP: CoverBackdrop = 'on';
 
 /** The cover app's look (Demo controls): A = built from the app's own components, B = close to the Figma design. */
 export type CoverDesign = 'nura' | 'figma';
-export const DEFAULT_COVER_DESIGN: CoverDesign = 'nura';
+export const DEFAULT_COVER_DESIGN: CoverDesign = 'figma';
 
 /** The colours of a new habit in cover design B. Mid tones, so they work in every scheme. */
 export const HABIT_COLORS = {

@@ -8,13 +8,13 @@ export const RING_SIZE = 64;
 const R = 29;
 const CIRC = 2 * Math.PI * R;
 
-/** Circular progress, e.g. "4/6" habits in the cover app. `color` replaces the brand colour. */
+/** Circular progress, e.g. "4/6" habits in the cover app. `color` replaces the brand colour; its track is stronger, so it also shows at 0 done. */
 export function ProgressRing({ done, total, color }: { done: number; total: number; color?: string }) {
   const { colors } = useNuraTheme();
   return (
     <View style={{ width: RING_SIZE, height: RING_SIZE }} className="items-center justify-center">
       <Svg width={RING_SIZE} height={RING_SIZE} viewBox="0 0 64 64" style={{ position: 'absolute', transform: [{ rotate: '-90deg' }] }}>
-        <Circle cx={32} cy={32} r={R} fill="none" stroke={color ? withAlpha(color, 0.25) : colors.containerHigh} strokeWidth={6} />
+        <Circle cx={32} cy={32} r={R} fill="none" stroke={color ? withAlpha(color, 0.45) : colors.containerHigh} strokeWidth={6} />
         <Circle
           cx={32}
           cy={32}

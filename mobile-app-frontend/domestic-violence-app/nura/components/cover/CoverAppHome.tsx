@@ -1,7 +1,7 @@
 import { useRef, useState, type ReactNode } from 'react';
 import { Pressable, View } from 'react-native';
 
-import { REC_HOLD_MS, type Habit } from '@/nura/state/mock-data';
+import { NOT_IN_DEMO, REC_HOLD_MS, type Habit } from '@/nura/state/mock-data';
 import { useNura } from '@/nura/state/NuraProvider';
 import { useNuraTheme } from '@/nura/theme/ThemeProvider';
 import { ProgressRing } from '../ui';
@@ -21,6 +21,7 @@ import type { FocusSession } from './shared';
  *  onTouchElsewhere a touch anywhere else on the screen (the practices point back at the ring)
  *  ringOverlay      drawn over the ring: only the practices use it, for their tip and halo
  *  focus            a recording is on: the ring turns orange and a "Focus session" timer runs
+ *  onSettings       opens the cover app's own Settings (the practices leave it out, to stay on the practice)
  *  topInset         height of the phone's status bar, when the screen runs up behind it
  * A wrong try on the ring shows nothing, so it just looks like touching a ring.
  */
@@ -32,6 +33,7 @@ export function CoverAppHome({
   onTouchElsewhere,
   ringOverlay,
   focus,
+  onSettings,
   topInset = 0,
 }: {
   onRingPress: () => void;
@@ -41,6 +43,7 @@ export function CoverAppHome({
   onTouchElsewhere?: () => void;
   ringOverlay?: ReactNode;
   focus?: FocusSession | null;
+  onSettings?: () => void;
   topInset?: number;
 }) {
   const { habits, addHabit, showToast } = useNura();
@@ -69,6 +72,7 @@ export function CoverAppHome({
         topInset={topInset}
         focus={focus}
         onAdd={() => setAdding(true)}
+        onTab={(tab) => (tab === 'Settings' && onSettings ? onSettings() : showToast(NOT_IN_DEMO))}
         ring={
           <View>
             <Pressable

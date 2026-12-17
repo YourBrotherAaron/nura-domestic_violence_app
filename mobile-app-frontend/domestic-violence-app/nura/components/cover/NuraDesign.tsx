@@ -1,11 +1,12 @@
 // The cover app, look A · Nura style: the Figma design's ideas, built from the app's own components.
+// Kept to compare with B (the default) in Demo controls.
 import { useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 
-import { NOT_IN_DEMO, type Habit } from '@/nura/state/mock-data';
+import type { Habit } from '@/nura/state/mock-data';
 import { useNura } from '@/nura/state/NuraProvider';
 import { useNuraTheme } from '@/nura/theme/ThemeProvider';
-import { GlassTabs, useNavLayout } from '../GlassTabs';
+import { useNavLayout } from '../GlassTabs';
 import {
   Button,
   Card,
@@ -24,8 +25,8 @@ import {
   Title,
   TopBar,
 } from '../ui';
+import { CoverTabs } from './CoverTabs';
 import {
-  COVER_TABS,
   DAYS,
   FocusLine,
   greeting,
@@ -42,10 +43,10 @@ import {
 const SIDE = 16;
 const BACKDROP_OVERLAP = 12 + 58 / 2;
 
-export function NuraHome({ ring, focus, onAdd, topInset }: CoverHomeProps) {
-  const { habits, toggleHabit, showToast } = useNura();
+export function NuraHome({ ring, focus, onAdd, onTab, topInset }: CoverHomeProps) {
+  const { habits, toggleHabit } = useNura();
   const { colors, ui, coverBackdrop } = useNuraTheme();
-  const { bottom, room } = useNavLayout();
+  const { room } = useNavLayout();
   const done = habits.filter((h) => h.done).length;
   const backdrop = coverBackdrop === 'on' ? ui.coverBackdrop : undefined;
   // on the backdrop, the grey of small text is too faint
@@ -101,10 +102,7 @@ export function NuraHome({ ring, focus, onAdd, topInset }: CoverHomeProps) {
         </Dock>
       </OverlayRoom.Provider>
 
-      {/* The cover app's own tabs, with no Hide: this is the cover app. Only Home is built. */}
-      <View pointerEvents="box-none" style={{ position: 'absolute', left: 10, right: 10, bottom }} className="flex-row">
-        <GlassTabs tabs={COVER_TABS} active="Home" onPress={(tab) => tab !== 'Home' && showToast(NOT_IN_DEMO)} />
-      </View>
+      <CoverTabs active="Home" onTab={onTab} />
     </>
   );
 }
