@@ -6,7 +6,8 @@
  *  Tabs:    Home | Saved | Resources | Settings   (+ Hide -> cover app)
  *  Add:     home -> note | voice | camera -> saved (or not-saved / mic-denied / camera-denied)
  *  Hidden:  cover app (tap ring 3x -> home, or the voice note while one is recording;
- *                      hold ring 3s -> hidden recording)
+ *                      hold ring 3s -> hidden recording;
+ *                      its Settings tab -> the cover app's own settings, never Nura's)
  */
 import { router, type Href } from 'expo-router';
 
@@ -32,6 +33,7 @@ export const ROUTES = {
   cameraDenied: '/nura/record/camera-denied',
 
   cover: '/nura/cover',
+  coverSettings: '/nura/cover-settings',
   practiceTap: '/nura/practice/tap',
   practiceHold: '/nura/practice/hold',
 

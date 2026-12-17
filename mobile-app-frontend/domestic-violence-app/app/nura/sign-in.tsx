@@ -7,7 +7,7 @@
 import { useState } from 'react';
 import { View } from 'react-native';
 
-import { Body, Button, Card, Content, Icon, Muted, Screen, SkeletonLine, Spacer, TextField, Title, TopBar, type IconName } from '@/nura/components/ui';
+import { Body, CardTitle, Button, Card, Content, Icon, Muted, Screen, SkeletonLine, Spacer, TextField, Title, TopBar, type IconName } from '@/nura/components/ui';
 import { back, startFresh } from '@/nura/navigation';
 import { useNura } from '@/nura/state/NuraProvider';
 
@@ -82,9 +82,7 @@ export default function SignInScreen() {
         )}
         <Spacer />
         <Card strong>
-          <Body strong className="text-[13px]">
-            What Nura stores
-          </Body>
+          <CardTitle size={13}>What Nura stores</CardTitle>
           <SkeletonLine width="95%" />
           <SkeletonLine width="65%" />
         </Card>

@@ -2,7 +2,8 @@ import type { ReactNode } from 'react';
 
 import type { Tab } from '@/nura/navigation';
 import { OverlayRoom, Screen } from './ui';
-import { BottomNav, useNavLayout } from './BottomNav';
+import { BottomNav } from './BottomNav';
+import { useNavLayout } from './GlassTabs';
 
 /**
  * A screen inside the app: every screen where Hide (quick exit) must be in reach, so the

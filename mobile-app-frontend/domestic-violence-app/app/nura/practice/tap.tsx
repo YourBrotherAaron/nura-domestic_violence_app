@@ -53,7 +53,6 @@ export default function PracticeTapScreen() {
       {practice.phase === 'play' ? (
         <View className="flex-1">
           <CoverAppHome
-            name={coverApp}
             onRingPress={() => !practice.isDone() && taps.tap()}
             onTouchElsewhere={() => !practice.isDone() && practice.setTip('elsewhere')}
             ringOverlay={<PracticeTip text={practice.tip && TIPS[practice.tip]} pulse={pulse} />}

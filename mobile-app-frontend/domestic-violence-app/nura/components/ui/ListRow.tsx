@@ -1,6 +1,7 @@
 import { Children, createContext, Fragment, isValidElement, useContext, type ReactNode } from 'react';
 import { Pressable, Text, View } from 'react-native';
 
+import { plainCardVars, strongCardVars, useNuraTheme } from '@/nura/theme/ThemeProvider';
 import { Icon, type IconName } from './Icon';
 
 /** True inside a ListGroup: rows then lose their own card. */
@@ -9,8 +10,8 @@ export const useInGroup = () => useContext(InGroup);
 
 /**
  * One card with its rows inside, like an inset grouped list (iOS Settings, the Material 3 list
- * in a card). Used for Home's Recent, each incident on Saved, each kind of help on Resources and
- * each section on Settings. A thin divider between rows starts at the text, not the icon.
+ * in a card). Used for Home's Recent, each incident on Saved, each kind of help on Resources,
+ * each section on Settings and the cover app's habits. A thin divider between rows starts at the text, not the icon.
  */
 export function ListGroup({ children }: { children: ReactNode }) {
   const items = Children.toArray(children).filter(Boolean);
@@ -32,7 +33,7 @@ type Leading = { icon: IconName } | 'radio' | 'square' | undefined;
 
 /**
  * One row in a list: settings, entries, choices.
- *  selected  highlighted with the primary role (used for radio choices)
+ *  selected  highlighted with the primary role (used for radio choices); for a checkbox row: checked
  *  filled    container background instead of a border
  */
 export function ListRow({
@@ -55,6 +56,10 @@ export function ListRow({
   accessibilityRole?: 'button' | 'radio' | 'checkbox';
 }) {
   const inGroup = useInGroup();
+  const { colors, ui } = useNuraTheme();
+  // a selected row has the strong card's colours; always set, so choosing a row only changes the values
+  const strong = selected && !inGroup && !filled;
+  const textVars = strong ? strongCardVars(ui) : plainCardVars(colors);
   const box = inGroup
     ? `rounded-none border-0 bg-transparent ${onPress ? 'active:bg-nura-container' : ''}`
     : filled
@@ -74,7 +79,9 @@ export function ListRow({
       )}
       {leading === 'square' && <View className="h-5 w-5 rounded-md border-2 border-nura-on-surface-var" />}
       <View className="flex-1 gap-0.5">
-        <Text className="font-manrope-semibold text-[14px] text-nura-on-surface">{title}</Text>
+        <Text style={strong ? { fontFamily: ui.strongFont } : undefined} className="font-manrope-semibold text-[14px] text-nura-on-surface">
+          {title}
+        </Text>
         {sub ? <Text className="font-manrope text-[12px] text-nura-on-surface-var">{sub}</Text> : null}
       </View>
       {trailing}
@@ -87,12 +94,15 @@ export function ListRow({
     <Pressable
       onPress={onPress}
       accessibilityRole={accessibilityRole ?? 'button'}
-      accessibilityState={accessibilityRole === 'radio' ? { selected } : undefined}
+      accessibilityState={accessibilityRole === 'radio' ? { selected } : accessibilityRole === 'checkbox' ? { checked: selected } : undefined}
+      style={textVars}
       className={className}>
       {content}
     </Pressable>
   ) : (
-    <View className={className}>{content}</View>
+    <View style={textVars} className={className}>
+      {content}
+    </View>
   );
 }
 

@@ -70,7 +70,7 @@ export default function SettingsScreen() {
               <ListRow
                 leading={{ icon: 'palette' }}
                 title="Demo controls"
-                sub="Colour scheme, nav tint, failures, jump to a screen"
+                sub="Colours, nav bar, cover app, failures, jump to a screen"
                 trailing={<Chevron />}
                 onPress={() => go('demo')}
               />

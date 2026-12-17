@@ -21,17 +21,20 @@ const text: Record<ChipVariant, string> = {
  * Small label. Pressable when onPress is given.
  *  default  status like "Saved" or "Chosen": the pale green of the summary card, dark green text
  *  quiet    outlined and grey
- *  solid    filled, e.g. "Done" in the cover app or a picked option
+ *  solid    filled, e.g. a picked option
  *  action   outlined in the action colour, for something that starts an activity ("Try", "Call")
  */
 export function Chip({
   children,
   variant = 'default',
   onPress,
+  choice,
 }: {
   children: string;
   variant?: ChipVariant;
   onPress?: () => void;
+  /** the chip is one of a set to pick from (solid = picked); only changes what a screen reader says */
+  choice?: 'radio' | 'checkbox';
 }) {
   const { ui } = useNuraTheme();
   const status = variant === 'default';
@@ -43,7 +46,12 @@ export function Chip({
   );
   const style = status ? { backgroundColor: ui.chipBg } : undefined;
   return onPress ? (
-    <Pressable accessibilityRole="button" onPress={onPress} style={style} className={className}>
+    <Pressable
+      accessibilityRole={choice ?? 'button'}
+      accessibilityState={choice ? { checked: variant === 'solid' } : undefined}
+      onPress={onPress}
+      style={style}
+      className={className}>
       {label}
     </Pressable>
   ) : (

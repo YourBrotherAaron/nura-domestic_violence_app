@@ -2,15 +2,15 @@ import { useEffect, useState } from 'react';
 import { Animated, Easing, Text, View } from 'react-native';
 
 import { useNuraTheme } from '@/nura/theme/ThemeProvider';
+import { RING_SIZE } from './ui';
 
-/** The ring in the cover app is 72 px; the halo sits 8 px around it. */
-const RING = 72;
-const HALO = 88;
+/** The halo sits 8 px around the ring in the cover app. */
+const HALO = RING_SIZE + 16;
 
 /**
  * Drawn over the progress ring while practising (round 1 only):
  *  pulse  a halo around the ring that pulses, to point at it
- *  text   a tooltip under the ring, its arrow pointing up at it. Left-aligned to the ring:
+ *  text   a tooltip above the ring, its arrow pointing down at it. Left-aligned to the ring:
  *         centred, it would run off the screen.
  */
 export function PracticeTip({ text, pulse }: { text: string | null; pulse?: boolean }) {
@@ -36,8 +36,8 @@ export function PracticeTip({ text, pulse }: { text: string | null; pulse?: bool
           pointerEvents="none"
           style={{
             position: 'absolute',
-            left: (RING - HALO) / 2,
-            top: (RING - HALO) / 2,
+            left: (RING_SIZE - HALO) / 2,
+            top: (RING_SIZE - HALO) / 2,
             width: HALO,
             height: HALO,
             borderRadius: HALO / 2,
@@ -48,8 +48,8 @@ export function PracticeTip({ text, pulse }: { text: string | null; pulse?: bool
         />
       )}
       {text && (
-        <View pointerEvents="none" style={{ position: 'absolute', left: -6, top: RING + 14 }} className="z-10 w-[280px] items-start">
-          <View className="absolute -top-1.5 left-[36px] h-0 w-0 border-x-[6px] border-b-[6px] border-x-transparent border-b-nura-inverse" />
+        <View pointerEvents="none" style={{ position: 'absolute', left: -6, bottom: RING_SIZE + 14 }} className="z-10 w-[280px] items-start">
+          <View className="absolute -bottom-1.5 left-[32px] h-0 w-0 border-x-[6px] border-t-[6px] border-x-transparent border-t-nura-inverse" />
           <View accessibilityLiveRegion="polite" className="rounded-[10px] bg-nura-inverse px-3 py-[7px]">
             <Text className="font-manrope-semibold text-[13px] text-nura-on-inverse">{text}</Text>
           </View>
