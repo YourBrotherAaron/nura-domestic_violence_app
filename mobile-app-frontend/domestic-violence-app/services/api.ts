@@ -3,11 +3,13 @@ import { Platform } from 'react-native';
 const DEFAULT_API_BASE_URL =
   Platform.OS === 'android' ? 'http://10.0.2.2:8000' : 'http://localhost:8000';
 
-const API_BASE_URL = process.env.EXPO_PUBLIC_API_URL ?? DEFAULT_API_BASE_URL;
+export const API_BASE_URL = process.env.EXPO_PUBLIC_API_URL ?? DEFAULT_API_BASE_URL;
 
 export type LoginRequest = {
   email: string;
   password: string;
+  /** label in the list of signed-in devices, e.g. "iPhone" */
+  device_name?: string;
 };
 
 export type RegisterRequest = LoginRequest & {
@@ -19,6 +21,20 @@ export type RegisterRequest = LoginRequest & {
 export type TokenResponse = {
   access_token: string;
   token_type: string;
+  /** from /auth/login and /auth/refresh: keep it in secure storage; each use gives a new one */
+  refresh_token?: string | null;
+  /** seconds until access_token expires */
+  expires_in?: number | null;
+};
+
+/** A device signed in to the account (Settings > Signed-in devices). */
+export type SessionResponse = {
+  session_id: number;
+  device_name: string | null;
+  created_at: string;
+  last_used_at: string | null;
+  /** the device asking */
+  current: boolean;
 };
 
 export type UserResponse = {
@@ -58,6 +74,8 @@ export type IncidentResponse = {
   incident_type: IncidentType | null;
   description: string | null;
   creation_date: string;
+  /** the case's hidden "Not grouped yet" incident */
+  is_ungrouped?: boolean;
 };
 
 export type IncidentCreateRequest = {
@@ -130,23 +148,64 @@ export function getAuthToken() {
   return authToken;
 }
 
+/**
+ * The new app (nura/auth) sets this: it returns a valid access token, refreshing it when needed,
+ * and with `force` always gets a new one. Without it, requests use the token from setAuthToken.
+ */
+type TokenProvider = (force?: boolean) => Promise<string | null>;
+let tokenProvider: TokenProvider | null = null;
+
+export function setTokenProvider(provider: TokenProvider | null) {
+  tokenProvider = provider;
+}
+
+/** An error from the API, with its HTTP status (0 = the API could not be reached). */
+export class ApiError extends Error {
+  constructor(
+    message: string,
+    public status: number
+  ) {
+    super(message);
+  }
+}
+
 async function apiRequest<TResponse>(
   path: string,
   options: RequestInit = {},
-  config: { jsonContentType?: boolean } = { jsonContentType: true }
+  config: { jsonContentType?: boolean; auth?: boolean } = { jsonContentType: true }
 ): Promise<TResponse> {
-  const response = await fetch(`${API_BASE_URL}${path}`, {
-    ...options,
-    headers: {
-      Accept: 'application/json',
-      ...(config.jsonContentType ? { 'Content-Type': 'application/json' } : {}),
-      ...(authToken ? { Authorization: `Bearer ${authToken}` } : {}),
-      ...options.headers,
-    },
-  });
+  const useAuth = config.auth !== false;
+
+  const send = async (forceRefresh: boolean) => {
+    const token = useAuth ? (tokenProvider ? await tokenProvider(forceRefresh) : authToken) : null;
+    try {
+      return await fetch(`${API_BASE_URL}${path}`, {
+        ...options,
+        headers: {
+          Accept: 'application/json',
+          ...(config.jsonContentType ? { 'Content-Type': 'application/json' } : {}),
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+          ...options.headers,
+        },
+      });
+    } catch {
+      throw new ApiError('Could not reach the server.', 0);
+    }
+  };
+
+  let response = await send(false);
+  // An access token can expire between check and use: refresh once and try again.
+  if (response.status === 401 && useAuth && tokenProvider) {
+    response = await send(true);
+  }
 
   const bodyText = await response.text();
-  const data = bodyText ? JSON.parse(bodyText) : null;
+  let data: any = null;
+  try {
+    data = bodyText ? JSON.parse(bodyText) : null;
+  } catch {
+    data = null;
+  }
 
   if (!response.ok) {
     const message =
@@ -154,27 +213,56 @@ async function apiRequest<TResponse>(
         ? data.detail
         : 'Something went wrong. Please try again.';
 
-    throw new Error(message);
+    throw new ApiError(message, response.status);
   }
 
   return data as TResponse;
 }
 
 export async function login(payload: LoginRequest) {
-  const tokenResponse = await apiRequest<TokenResponse>('/auth/login', {
-    method: 'POST',
-    body: JSON.stringify(payload),
-  });
+  const tokenResponse = await apiRequest<TokenResponse>(
+    '/auth/login',
+    { method: 'POST', body: JSON.stringify(payload) },
+    { jsonContentType: true, auth: false }
+  );
 
   setAuthToken(tokenResponse.access_token);
   return tokenResponse;
 }
 
+/** Swaps a refresh token for a new access token and a new refresh token. */
+export function refreshSession(refreshToken: string) {
+  return apiRequest<TokenResponse>(
+    '/auth/refresh',
+    { method: 'POST', body: JSON.stringify({ refresh_token: refreshToken }) },
+    { jsonContentType: true, auth: false }
+  );
+}
+
+/** Signs this device out on the server. */
+export function logout(refreshToken: string) {
+  return apiRequest<null>(
+    '/auth/logout',
+    { method: 'POST', body: JSON.stringify({ refresh_token: refreshToken }) },
+    { jsonContentType: true, auth: false }
+  );
+}
+
+export function listSessions() {
+  return apiRequest<SessionResponse[]>('/auth/sessions');
+}
+
+/** Signs one of the account's devices out, e.g. a lost or taken phone. */
+export function endSession(sessionId: number) {
+  return apiRequest<null>(`/auth/sessions/${sessionId}`, { method: 'DELETE' });
+}
+
 export function register(payload: RegisterRequest) {
-  return apiRequest<UserResponse>('/auth/register', {
-    method: 'POST',
-    body: JSON.stringify(payload),
-  });
+  return apiRequest<UserResponse>(
+    '/auth/register',
+    { method: 'POST', body: JSON.stringify(payload) },
+    { jsonContentType: true, auth: false }
+  );
 }
 
 export function getCurrentUser() {

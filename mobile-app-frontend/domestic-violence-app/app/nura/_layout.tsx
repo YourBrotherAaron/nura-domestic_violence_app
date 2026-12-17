@@ -5,13 +5,14 @@
  */
 import { Stack } from 'expo-router';
 
+import { AuthProvider } from '@/nura/auth/AuthProvider';
 import { Toast } from '@/nura/components/ui';
 import { registerNuraStack } from '@/nura/navigation';
 import { NuraProvider, useNura } from '@/nura/state/NuraProvider';
 import { NuraThemeProvider } from '@/nura/theme/ThemeProvider';
 
 // Tabs and the hidden screens swap without a slide, like a tab bar would.
-const NO_ANIMATION = ['home', 'case', 'resources', 'settings', 'cover'];
+const NO_ANIMATION = ['index', 'home', 'case', 'resources', 'settings', 'cover'];
 
 function NuraStack() {
   const { toast } = useNura();
@@ -35,9 +36,11 @@ function NuraStack() {
 export default function NuraLayout() {
   return (
     <NuraThemeProvider>
-      <NuraProvider>
-        <NuraStack />
-      </NuraProvider>
+      <AuthProvider>
+        <NuraProvider>
+          <NuraStack />
+        </NuraProvider>
+      </AuthProvider>
     </NuraThemeProvider>
   );
 }

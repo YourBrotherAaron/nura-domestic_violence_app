@@ -65,6 +65,7 @@ def test_get_incidents_passes_authenticated_user_and_case_id(monkeypatch):
             "incident_type": "other",
             "description": "Test incident",
             "creation_date": "2026-01-03",
+            "is_ungrouped": False,
         }
     ]
     get_incidents.assert_awaited_once()
@@ -93,6 +94,7 @@ def test_get_admin_incidents_returns_all_incidents(monkeypatch):
             "incident_type": "other",
             "description": "Test incident",
             "creation_date": "2026-01-03",
+            "is_ungrouped": False,
         },
         {
             "incident_id": 31,
@@ -103,6 +105,7 @@ def test_get_admin_incidents_returns_all_incidents(monkeypatch):
             "incident_type": "other",
             "description": "Test incident",
             "creation_date": "2026-01-03",
+            "is_ungrouped": False,
         },
     ]
     get_all_incidents.assert_awaited_once()

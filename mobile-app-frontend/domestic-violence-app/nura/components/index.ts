@@ -5,6 +5,7 @@ export { ContrastCheck } from './ContrastCheck';
 export { CoverAppHome } from './cover/CoverAppHome';
 export { EmergencyCard } from './EmergencyCard';
 export { EntryRow } from './EntryRow';
+export { Notice, OFFLINE_NOTICE } from './Notice';
 export { PracticeResult, type PracticePhase } from './PracticeResult';
 export { PracticeStrip } from './PracticeStrip';
 export { PracticeTip } from './PracticeTip';

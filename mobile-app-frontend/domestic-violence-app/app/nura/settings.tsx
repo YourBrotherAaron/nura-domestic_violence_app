@@ -1,14 +1,16 @@
-// Tab · Settings: how Nura stays hidden, quick exit, practice, backup (+ demo controls in development)
+// Tab · Settings: how Nura stays hidden, quick exit, practice, backup, account (+ demo controls in development)
 import { useState } from 'react';
 
 import { TabScreen } from '@/nura/components';
 import { Chevron, Chip, Content, ListGroup, ListRow, SectionLabel, Switch, TopBar } from '@/nura/components/ui';
-import { go } from '@/nura/navigation';
+import { useAuth } from '@/nura/auth/AuthProvider';
+import { go, startFresh } from '@/nura/navigation';
 import { HIDDEN_REC, WAY_IN } from '@/nura/state/mock-data';
 import { useNura } from '@/nura/state/NuraProvider';
 
 export default function SettingsScreen() {
   const { coverApp } = useNura();
+  const { signOut } = useAuth();
   const [lockOnLeave, setLockOnLeave] = useState(true);
   const [notifications, setNotifications] = useState(false);
   const [backup, setBackup] = useState(false);
@@ -54,6 +56,21 @@ export default function SettingsScreen() {
             title="Safe email backup"
             sub="Optional"
             trailing={<Switch value={backup} onValueChange={setBackup} accessibilityLabel="Safe email backup" />}
+          />
+        </ListGroup>
+
+        {/* Signed-in devices: sign out a lost or taken phone from here (decision 2) */}
+        <SectionLabel>Account</SectionLabel>
+        <ListGroup>
+          <ListRow leading={{ icon: 'devices' }} title="Signed-in devices" sub="See them, or sign one out" trailing={<Chevron />} onPress={() => go('devices')} />
+          <ListRow
+            leading={{ icon: 'logout' }}
+            title="Sign out on this phone"
+            sub="You'll need your email and password to get back in"
+            onPress={async () => {
+              await signOut();
+              startFresh('signIn');
+            }}
           />
         </ListGroup>
 

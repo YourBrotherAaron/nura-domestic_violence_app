@@ -1,4 +1,4 @@
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel, EmailStr, Field
 from datetime import date
 from datetime import time
 from datetime import datetime
@@ -27,10 +27,29 @@ class UserResponse(BaseModel):
 class LoginRequest(BaseModel):
     email: EmailStr
     password: str
+    # Optional label for the session list, e.g. "iPhone". Never shown to anyone else.
+    device_name: str | None = Field(default=None, max_length=100)
 
 class TokenResponse(BaseModel):
     access_token: str
     token_type: str = "bearer"
+    # Only from /auth/login and /auth/refresh. Keep it in secure storage on the device;
+    # each use returns a new one and the old one stops working.
+    refresh_token: str | None = None
+    expires_in: int | None = None
+
+class RefreshRequest(BaseModel):
+    refresh_token: str
+
+class LogoutRequest(BaseModel):
+    refresh_token: str
+
+class SessionResponse(BaseModel):
+    session_id: int
+    device_name: str | None
+    created_at: datetime
+    last_used_at: datetime | None
+    current: bool = False
 
 #Cases---------------------------------------------
 class CaseCreate(BaseModel):
@@ -79,6 +98,8 @@ class IncidentResponse(BaseModel):
     incident_type: IncidentType | None
     description: str | None
     creation_date: date
+    # True for the case's "Not grouped yet" incident (see models/incident.py)
+    is_ungrouped: bool = False
 
     class Config:
         from_attributes = True

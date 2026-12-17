@@ -2,7 +2,7 @@ import os
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from app.models import user, case, incident, evidence, encryption, evidencetype, auditlog
+from app.models import user, case, incident, evidence, encryption, evidencetype, auditlog, session
 from app.controllers import auth as auth_controller
 from app.controllers import cases as case_controller
 from app.controllers import incident as incident_controller

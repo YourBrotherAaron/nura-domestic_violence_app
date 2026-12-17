@@ -2,7 +2,8 @@
  * Every route in the Nura flow, in one place, plus the few navigation moves the
  * screens need. Screens call these helpers instead of hard-coding paths.
  *
- *  Setup:   welcome -> disguise -> way-in (+ both practices) -> sign-in -> home
+ *  Start:   signed in -> cover app; signed out -> welcome (nura/auth)
+ *  Setup:   welcome -> disguise -> way-in (+ both practices) -> sign-in (or register) -> home
  *  Tabs:    Home | Record | Resources | Settings   (+ Hide -> cover app)
  *  Add:     home -> note | voice | camera -> saved (or not-saved / mic-denied / camera-denied)
  *  Hidden:  cover app (tap ring 3x -> home, or the voice note while one is recording;
@@ -15,6 +16,8 @@ export const ROUTES = {
   disguise: '/nura/setup/disguise',
   wayIn: '/nura/setup/way-in',
   signIn: '/nura/sign-in',
+  register: '/nura/register',
+  devices: '/nura/devices',
 
   home: '/nura/home',
   case: '/nura/case',

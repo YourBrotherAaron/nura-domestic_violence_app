@@ -5,8 +5,9 @@
  * swap the bodies of these functions for calls to services/api.ts and the screens
  * stay the same.
  */
-import { createContext, useCallback, useContext, useMemo, useRef, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 
+import { KEYS, readValue, writeValue } from '@/nura/auth/secureStore';
 import { DEMO_ENTRIES, type Entry, type EntryKind } from './mock-data';
 
 /** Failures you can trigger from the demo panel to show the error screens. */
@@ -63,7 +64,15 @@ const nowLabel = () => {
 
 export function NuraProvider({ children }: { children: ReactNode }) {
   const [entries, setEntries] = useState<Entry[]>(DEMO_ENTRIES);
-  const [coverApp, setCoverApp] = useState('Bloom');
+  const [coverApp, setCoverAppState] = useState('Bloom');
+  // The chosen cover app survives closing the app: Nura must open as that app every time.
+  useEffect(() => {
+    readValue(KEYS.coverApp).then((saved) => saved && setCoverAppState(saved));
+  }, []);
+  const setCoverApp = useCallback((name: string) => {
+    setCoverAppState(name);
+    writeValue(KEYS.coverApp, name);
+  }, []);
   const [practiced, setPracticed] = useState({ tap: false, hold: false });
   const [simulate, setSimulate] = useState<SimulatedFailure>('off');
   const [recording, setRecording] = useState<Recording | null>(null);
@@ -135,7 +144,7 @@ export function NuraProvider({ children }: { children: ReactNode }) {
       toast,
       showToast,
     }),
-    [entries, addEntry, coverApp, practiced, simulate, takeFailure, recording, startRecording, pauseRecording, resumeRecording, stopRecording, toast, showToast],
+    [entries, addEntry, coverApp, setCoverApp, practiced, simulate, takeFailure, recording, startRecording, pauseRecording, resumeRecording, stopRecording, toast, showToast],
   );
 
   return <NuraContext.Provider value={value}>{children}</NuraContext.Provider>;

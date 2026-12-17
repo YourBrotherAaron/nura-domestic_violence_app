@@ -42,8 +42,26 @@ CREATE TABLE IF NOT EXISTS incident (
     location      VARCHAR(255),
     incident_type VARCHAR(50),
     description   TEXT,
-    creation_date DATE DEFAULT CURRENT_DATE
+    creation_date DATE DEFAULT CURRENT_DATE,
+    -- the case's "Not grouped yet" incident, made at registration
+    is_ungrouped  BOOLEAN NOT NULL DEFAULT FALSE
 );
+
+-- Signed-in devices (long-lived sign-in, see backend/app/models/session.py) ---
+CREATE TABLE IF NOT EXISTS auth_session (
+    session_id           SERIAL PRIMARY KEY,
+    user_id              INTEGER NOT NULL REFERENCES app_user(user_id),
+    token_hash           VARCHAR(64) NOT NULL UNIQUE,
+    previous_token_hash  VARCHAR(64),
+    rotated_at           TIMESTAMPTZ,
+    device_name          VARCHAR(100),
+    created_at           TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    last_used_at         TIMESTAMPTZ,
+    expires_at           TIMESTAMPTZ NOT NULL,
+    revoked_at           TIMESTAMPTZ
+);
+CREATE INDEX IF NOT EXISTS ix_auth_session_user_id ON auth_session (user_id);
+CREATE INDEX IF NOT EXISTS ix_auth_session_previous_token_hash ON auth_session (previous_token_hash);
 
 -- Evidence types --------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS evidencetype (

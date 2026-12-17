@@ -24,3 +24,6 @@ class Incident(Base):
     incident_type: Mapped[IncidentType | None] = mapped_column(Enum(IncidentType, native_enum=False), nullable=True)
     description: Mapped[str | None] = mapped_column(Text, nullable=True)
     creation_date: Mapped[date] = mapped_column(Date, server_default=text("CURRENT_DATE"))
+    # True for the one incident per case that holds entries the user has not grouped yet.
+    # Made at registration; the app shows its entries as "Not grouped yet", not as an event.
+    is_ungrouped: Mapped[bool] = mapped_column(Boolean, server_default=text("false"), nullable=False, default=False)

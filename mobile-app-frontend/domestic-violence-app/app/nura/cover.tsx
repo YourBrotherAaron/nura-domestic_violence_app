@@ -7,11 +7,14 @@ import { CoverAppHome } from '@/nura/components';
 import { Screen } from '@/nura/components/ui';
 import { useTripleTap } from '@/nura/hooks/useTripleTap';
 import { startFresh } from '@/nura/navigation';
+import { useAuth } from '@/nura/auth/AuthProvider';
 import { useNura } from '@/nura/state/NuraProvider';
 
 export default function CoverAppScreen() {
   const { coverApp, recording, startRecording } = useNura();
-  const taps = useTripleTap({ onTriple: () => startFresh(recording ? 'voice' : 'home') });
+  const { status } = useAuth();
+  // Signed out (the session ran out or this phone was signed out elsewhere): the way in leads to sign in.
+  const taps = useTripleTap({ onTriple: () => startFresh(recording ? 'voice' : status === 'signedOut' ? 'signIn' : 'home') });
 
   const startHiddenRecording = () => {
     // A hold also starts the tap count over, so the taps around it never add up to opening Nura by accident.
