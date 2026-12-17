@@ -89,6 +89,13 @@ app/nura/
 
 B · Experimental (dark) changes a few of these: see `overrides` in `schemes.ts`.
 
+## Demo walkthrough
+
+With the app running (`npm run web`), `npm run demo:walk` opens it in a phone-sized window and
+wanders through Nura and the cover app at random. It only looks around: it adds, saves and switches
+nothing. Close the window or press Ctrl+C to stop, or add `-- --minutes=3`. What it may tap on each
+screen is listed in `SCREENS` in `scripts/demo-walk.js`.
+
 ## Contrast check
 
 Every scheme is checked against WCAG 2.2 AA on the 17 colour pairs the components use

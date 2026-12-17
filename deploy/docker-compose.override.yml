@@ -1,0 +1,6 @@
+# Local workaround: quay.io/minio/minio:latest can no longer be pulled.
+# Uses the MinIO image already present on this machine.
+services:
+  minio:
+    image: quay.io/minio/minio:RELEASE.2025-04-22T22-12-26Z
+    pull_policy: never
