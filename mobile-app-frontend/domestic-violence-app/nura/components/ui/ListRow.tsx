@@ -9,8 +9,8 @@ export const useInGroup = () => useContext(InGroup);
 
 /**
  * One card with its rows inside, like an inset grouped list (iOS Settings, the Material 3 list
- * in a card). Used for Home's Recent, each incident on Saved, each kind of help on Resources and
- * each section on Settings. A thin divider between rows starts at the text, not the icon.
+ * in a card). Used for Home's Recent, each incident on Saved, each kind of help on Resources,
+ * each section on Settings and the cover app's habits. A thin divider between rows starts at the text, not the icon.
  */
 export function ListGroup({ children }: { children: ReactNode }) {
   const items = Children.toArray(children).filter(Boolean);
@@ -32,7 +32,7 @@ type Leading = { icon: IconName } | 'radio' | 'square' | undefined;
 
 /**
  * One row in a list: settings, entries, choices.
- *  selected  highlighted with the primary role (used for radio choices)
+ *  selected  highlighted with the primary role (used for radio choices); for a checkbox row: checked
  *  filled    container background instead of a border
  */
 export function ListRow({
@@ -87,7 +87,7 @@ export function ListRow({
     <Pressable
       onPress={onPress}
       accessibilityRole={accessibilityRole ?? 'button'}
-      accessibilityState={accessibilityRole === 'radio' ? { selected } : undefined}
+      accessibilityState={accessibilityRole === 'radio' ? { selected } : accessibilityRole === 'checkbox' ? { checked: selected } : undefined}
       className={className}>
       {content}
     </Pressable>

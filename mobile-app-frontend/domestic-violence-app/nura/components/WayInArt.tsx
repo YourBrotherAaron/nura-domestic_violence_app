@@ -1,15 +1,15 @@
 /**
  * Animated how-tos for the two gestures in the cover app, shown on setup's "Your private way in"
  * cards (the same drawings as the prototype's screens/illustrations.tsx).
- * Both draw a small phone with the cover app on it: title, the card with the progress ring,
- * habit rows, nav bar. Each loops every 7 seconds. With reduce motion on, each shows one still
+ * Both draw a small phone with the cover app on it: title on the backdrop, the habits,
+ * the card with the progress ring, nav bar. Each loops every 7 seconds. With reduce motion on, each shows one still
  * frame: the finger on the ring.
  *
  * The timings are the prototype's CSS keyframes, as fractions of the 7 s loop.
  */
 import { useEffect, useState, type ComponentType } from 'react';
 import { AccessibilityInfo, Animated, Easing, Platform } from 'react-native';
-import Svg, { Circle, ClipPath, Defs, G, Line, Rect, Text as SvgText } from 'react-native-svg';
+import Svg, { Circle, ClipPath, Defs, G, Line, Path, Rect, Text as SvgText } from 'react-native-svg';
 
 import { useNuraTheme } from '@/nura/theme/ThemeProvider';
 
@@ -32,10 +32,10 @@ function forWeb<P extends object>(Shape: ComponentType<P>): ComponentType<P> {
 const AnimatedG = Animated.createAnimatedComponent(forWeb(G));
 const AnimatedCircle = Animated.createAnimatedComponent(forWeb(Circle));
 
-// Progress ring in the drawing: centre (56, 67), radius 9, so its length is 2πr ≈ 56.5. Drawn 4 of 6 done.
+// Progress ring in the drawing: centre (56, 159), radius 9, so its length is 2πr ≈ 56.5. Drawn 4 of 6 done.
 const RING = 56.5;
 const RX = 56;
-const RY = 67;
+const RY = 159;
 // Hold arc around the ring: radius 13, so its length is 2πr ≈ 81.7.
 const ARC = 81.7;
 
@@ -77,16 +77,17 @@ const showFrom = (t: Animated.Value, on: number) =>
 
 /** The phone and the cover app on it, shared by both drawings. */
 function CoverPhone({ cover }: { cover: string }) {
-  const { colors: c } = useNuraTheme();
-  const rows = [92, 110, 128, 146];
+  const { colors: c, ui, coverBackdrop } = useNuraTheme();
+  const rows = [50, 67, 84, 101, 118];
   return (
     <>
       <Rect x={30} y={10} width={100} height={200} rx={16} fill={c.surface} stroke={c.onSurface} strokeWidth={2} />
+      {coverBackdrop === 'on' && <Path d="M31 59V26a15 15 0 0 1 15-15h68a15 15 0 0 1 15 15v33z" fill={ui.coverBackdrop} />}
       <Rect x={70} y={16} width={20} height={4} rx={2} fill={c.onSurface} />
       <SvgText x={42} y={40} fontSize={11} fontWeight="bold" fill={c.onSurface}>
         {cover}
       </SvgText>
-      <Rect x={40} y={50} width={80} height={34} rx={6} fill="none" stroke={c.outlineVar} strokeWidth={1.2} />
+      <Rect x={40} y={RY - 17} width={80} height={34} rx={6} fill="none" stroke={c.outlineVar} strokeWidth={1.2} />
       <Circle cx={RX} cy={RY} r={9} fill="none" stroke={c.containerHigh} strokeWidth={3} />
       <Circle
         cx={RX}
@@ -100,16 +101,18 @@ function CoverPhone({ cover }: { cover: string }) {
         strokeDashoffset={RING / 3}
         transform={`rotate(-90 ${RX} ${RY})`}
       />
-      <SvgText x={RX} y={69} textAnchor="middle" fontSize={5.5} fontWeight="bold" fill={c.onSurface}>
+      <SvgText x={RX} y={RY + 2} textAnchor="middle" fontSize={5.5} fontWeight="bold" fill={c.onSurface}>
         4/6
       </SvgText>
-      <Rect x={72} y={61} width={38} height={4} rx={2} fill={c.outlineVar} />
-      <Rect x={72} y={69} width={26} height={3} rx={1.5} fill={c.containerHigh} />
+      <Rect x={72} y={RY - 6} width={38} height={4} rx={2} fill={c.outlineVar} />
+      <Rect x={72} y={RY + 2} width={26} height={3} rx={1.5} fill={c.containerHigh} />
+      <Rect x={40} y={50} width={80} height={85} rx={6} fill={c.surface} stroke={c.outlineVar} strokeWidth={1.2} />
       {rows.map((y, i) => (
         <G key={y}>
-          <Rect x={40} y={y} width={80} height={14} rx={4} fill={c.containerHigh} />
-          <Rect x={45} y={y + 4} width={6} height={6} rx={1} fill={i < 3 ? c.primary : c.surface} stroke={c.onSurface} strokeWidth={1} />
-          <Rect x={55} y={y + 5.5} width={[34, 40, 26, 30][i]} height={3} rx={1.5} fill={c.onSurfaceVar} />
+          {i > 0 && <Line x1={55} y1={y} x2={116} y2={y} stroke={c.outlineVar} strokeWidth={0.8} />}
+          <Circle cx={48} cy={y + 8.5} r={3} fill={c.primary} />
+          <Rect x={55} y={y + 7} width={[34, 40, 26, 30, 36][i]} height={3} rx={1.5} fill={c.onSurfaceVar} />
+          <Rect x={108} y={y + 5.5} width={6} height={6} rx={1} fill={i < 4 ? c.primary : 'none'} stroke={i < 4 ? c.primary : c.onSurfaceVar} strokeWidth={1} />
         </G>
       ))}
       <Line x1={31} y1={186} x2={129} y2={186} stroke={c.containerHigh} strokeWidth={1} />
@@ -234,11 +237,11 @@ export function TapRingArt({ cover }: { cover: string }) {
 
 /**
  * The hidden recording: a finger presses the progress ring and keeps holding it. An arc around
- * the ring fills over 3 seconds and a dot fills each second; then a small "rec" mark shows the
- * recording has started, the finger lets go, and the cover app stays on screen (Nura never opens).
+ * the ring fills over 3 seconds and a dot fills each second; then the ring turns orange and a
+ * small "rec" mark shows the recording has started, the finger lets go, and the cover app stays on screen (Nura never opens).
  */
 export function HoldRingArt({ cover }: { cover: string }) {
-  const { colors: c } = useNuraTheme();
+  const { colors: c, ui } = useNuraTheme();
   const t = useLoop(0.3);
   const fingerY = at(t, [
     [0, 150],
@@ -292,6 +295,19 @@ export function HoldRingArt({ cover }: { cover: string }) {
         strokeDasharray={ARC}
         strokeDashoffset={arcOffset}
         opacity={arcOpacity}
+        transform={`rotate(-90 ${RX} ${RY})`}
+      />
+      <AnimatedCircle
+        cx={RX}
+        cy={RY}
+        r={9}
+        fill="none"
+        stroke={ui.coverFocus}
+        strokeWidth={3}
+        strokeLinecap="round"
+        strokeDasharray={RING}
+        strokeDashoffset={RING / 3}
+        opacity={showFrom(t, 0.58)}
         transform={`rotate(-90 ${RX} ${RY})`}
       />
       <AnimatedG opacity={showFrom(t, 0.58)}>

@@ -27,7 +27,7 @@ import {
 } from '@/nura/components/ui';
 import { back, go, startFresh, type RouteName } from '@/nura/navigation';
 import { useNura, type SimulatedFailure } from '@/nura/state/NuraProvider';
-import { SCHEME_IDS, SCHEMES, type NavTint } from '@/nura/theme/schemes';
+import { SCHEME_IDS, SCHEMES, type CoverBackdrop, type CoverDesign, type NavTint } from '@/nura/theme/schemes';
 import { useNuraTheme } from '@/nura/theme/ThemeProvider';
 
 const JUMPS: [RouteName, string][] = [
@@ -54,6 +54,16 @@ const NAV_TINTS: [NavTint, string][] = [
   ['tinted', 'B · Secondary tint'],
 ];
 
+const COVER_DESIGNS: [CoverDesign, string][] = [
+  ['nura', 'A · Nura style'],
+  ['figma', 'B · Figma style'],
+];
+
+const BACKDROPS: [CoverBackdrop, string][] = [
+  ['on', 'On'],
+  ['off', 'Off'],
+];
+
 /** Choice chips: pressable chips where the chosen one is solid. */
 function Choices<T extends string>({ value, options, onChange }: { value: T; options: [T, string][]; onChange: (v: T) => void }) {
   return (
@@ -77,7 +87,7 @@ function Swatch({ role, hex }: { role: string; hex: string }) {
 }
 
 export default function DemoScreen() {
-  const { schemeId, setSchemeId, colors, navTint, setNavTint } = useNuraTheme();
+  const { schemeId, setSchemeId, colors, navTint, setNavTint, coverBackdrop, setCoverBackdrop, coverDesign, setCoverDesign } = useNuraTheme();
   const { simulate, setSimulate, clearEntries, resetEntries } = useNura();
   const [field, setField] = useState('');
   const [on, setOn] = useState(true);
@@ -106,6 +116,19 @@ export default function DemoScreen() {
         <Hint className="text-left">
           A: clear glass, only the selected tab has the secondary colour. B: the whole bar tinted with the secondary colour.
         </Hint>
+
+        <SectionLabel>Cover app design</SectionLabel>
+        <Choices value={coverDesign} options={COVER_DESIGNS} onChange={setCoverDesign} />
+        <Hint className="text-left">
+          {"A: built from the app's own components. B: close to the Figma design. Both work the same."}
+        </Hint>
+        <Button variant="secondary" size="small" onPress={() => startFresh('cover')}>
+          Open the cover app
+        </Button>
+
+        <SectionLabel>Cover app backdrop</SectionLabel>
+        <Choices value={coverBackdrop} options={BACKDROPS} onChange={setCoverBackdrop} />
+        <Hint className="text-left">The coloured block behind the greeting in the cover app.</Hint>
 
         <SectionLabel>Jump to</SectionLabel>
         <View className="flex-row flex-wrap gap-1.5">

@@ -9,7 +9,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { AppState, Platform } from 'react-native';
 
 import { useMicRecorder } from '@/nura/hooks/useMicRecorder';
-import { DEMO_ENTRIES, type Entry, type EntryKind } from './mock-data';
+import { DEMO_ENTRIES, HABITS, type Entry, type EntryKind, type Habit } from './mock-data';
 
 /** Failures you can trigger from the demo panel to show the error screens. */
 export type SimulatedFailure = 'off' | 'mic' | 'camera' | 'upload' | 'password';
@@ -31,6 +31,11 @@ type NuraState = {
 
   coverApp: string;
   setCoverApp: (name: string) => void;
+  /** the cover app's habits, kept here so they are still there the next time it opens */
+  habits: Habit[];
+  toggleHabit: (index: number) => void;
+  /** newest first, like the entries */
+  addHabit: (habit: Habit) => void;
 
   /** set once round 1 of a practice is done, so its setup card stays marked */
   practiced: { tap: boolean; hold: boolean };
@@ -74,6 +79,7 @@ const nowLabel = () => {
 export function NuraProvider({ children }: { children: ReactNode }) {
   const [entries, setEntries] = useState<Entry[]>(DEMO_ENTRIES);
   const [coverApp, setCoverApp] = useState('Bloom');
+  const [habits, setHabits] = useState<Habit[]>(HABITS);
   const [practiced, setPracticed] = useState({ tap: false, hold: false });
   const [simulate, setSimulate] = useState<SimulatedFailure>('off');
   const [recording, setRecording] = useState<Recording | null>(null);
@@ -166,6 +172,9 @@ export function NuraProvider({ children }: { children: ReactNode }) {
       resetEntries: () => setEntries(DEMO_ENTRIES),
       coverApp,
       setCoverApp,
+      habits,
+      toggleHabit: (index) => setHabits((cur) => cur.map((h, i) => (i === index ? { ...h, done: !h.done } : h))),
+      addHabit: (habit) => setHabits((cur) => [habit, ...cur]),
       practiced,
       markPracticed: (which) => setPracticed((p) => ({ ...p, [which]: true })),
       simulate,
@@ -179,7 +188,7 @@ export function NuraProvider({ children }: { children: ReactNode }) {
       toast,
       showToast,
     }),
-    [entries, addEntry, coverApp, practiced, simulate, takeFailure, recording, startRecording, pauseRecording, resumeRecording, stopRecording, toast, showToast],
+    [entries, addEntry, coverApp, habits, practiced, simulate, takeFailure, recording, startRecording, pauseRecording, resumeRecording, stopRecording, toast, showToast],
   );
 
   return <NuraContext.Provider value={value}>{children}</NuraContext.Provider>;

@@ -5,7 +5,7 @@
 //   Round 1, guided: a tooltip points at the ring, says "Keep holding…" while the finger is down,
 //            and says what went wrong when it lets go too early.
 //   Round 2, "Now without help": no tips, no halo, nothing that reacts to a miss.
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { View } from 'react-native';
 
 import { CoverAppHome, PracticeResult, PracticeStrip, PracticeTip } from '@/nura/components';
@@ -26,6 +26,8 @@ const TIPS: Record<Tip, string> = {
 export default function PracticeHoldScreen() {
   const { coverApp, markPracticed } = useNura();
   const holding = useRef(false);
+  // after the hold, the ring turns orange here too, so people learn what it means
+  const [held, setHeld] = useState(false);
   const practice = usePractice<Tip>({ hint: 'hint', busy: () => holding.current, onFirstSuccess: () => markPracticed('hold') });
 
   const pulse = practice.tip === 'hint' || practice.tip === 'short' || practice.tip === 'elsewhere';
@@ -36,7 +38,6 @@ export default function PracticeHoldScreen() {
       {practice.phase === 'play' ? (
         <View className="flex-1">
           <CoverAppHome
-            name={coverApp}
             // a short press is a tap: it is handled as letting go too early, below
             onRingPress={() => {}}
             onRingPressIn={() => {
@@ -50,9 +51,12 @@ export default function PracticeHoldScreen() {
               practice.setTip('short');
             }}
             onRingLongPress={() => {
+              if (practice.isDone()) return;
               holding.current = false;
+              setHeld(true);
               practice.succeed();
             }}
+            focus={held ? { seconds: () => 0, running: true } : null}
             onTouchElsewhere={() => !practice.isDone() && practice.setTip('elsewhere')}
             ringOverlay={<PracticeTip text={practice.tip && TIPS[practice.tip]} pulse={pulse} />}
           />
@@ -61,12 +65,15 @@ export default function PracticeHoldScreen() {
         <PracticeResult
           phase={practice.phase}
           texts={{
-            nice: 'Holding the progress bar for 3 seconds starts a recording in secret. It is waiting for you the next time you open Nura.',
+            nice: 'Holding the progress bar for 3 seconds starts a recording in secret. The bar turns orange and shows a focus session, so you know it is recording.',
             next: `This time it looks like the real thing: no tips. Hold the progress bar in ${coverApp} for 3 seconds.`,
             done: `Whenever you're in ${coverApp}, hold the progress bar for 3 seconds to record in secret. Stop it in Nura when you're safe.`,
           }}
           onNext={() => practice.setPhase('next')}
-          onTry={practice.startRound2}
+          onTry={() => {
+            setHeld(false);
+            practice.startRound2();
+          }}
           onExit={back}
         />
       )}

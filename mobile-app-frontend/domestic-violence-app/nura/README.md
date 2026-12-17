@@ -8,7 +8,7 @@ version of 7 Dec 2026. The screens live in `app/nura/`, everything they are buil
 
 - The app opens on it: `app/index.tsx` sends you to `/nura`.
 - On web: go to `http://localhost:8081`.
-- **Settings > Demo controls** (dev only) lets you switch the colour scheme and the nav bar tint live, show the
+- **Settings > Demo controls** (dev only) lets you switch the colour scheme, the nav bar tint, and the cover app's design (A · Nura style, B · Figma style) and backdrop live, show the
   failure screens, see every component and jump to any screen.
 
 ## Folder structure
@@ -25,7 +25,7 @@ nura/
     ui/                 generic building blocks: Button, Card, ListRow + ListGroup, Chip,
                         Switch, TextField, Screen/TopBar/BackPill/Content/Dock, Typography, ...
     *.tsx               Nura-specific pieces built from ui/: TabScreen + the floating glass
-                        BottomNav, SummaryCard, EntryRow, EmergencyCard, ResourceRow,
+                        BottomNav (its pill, GlassTabs, is shared with the cover app), SummaryCard, EntryRow, EmergencyCard, ResourceRow,
                         ProtectionCard, PermissionSwitchRow, StatusMessage, the cover app, the practice parts and
                         the two way-in animations (WayInArt)
   hooks/                useTripleTap (secret way in), usePractice (both practices), useSaveEntry,
@@ -46,7 +46,8 @@ app/nura/
   hidden-behind.tsx     change the cover app, opened from Settings
   record/               note, voice, camera, saved, not-saved, mic-denied, camera-denied
   entry/[id].tsx        one saved entry
-  cover.tsx             the cover app shown after Hide (tap the ring 3x / hold it 3 s)
+  cover.tsx             the cover app shown after Hide (tap the ring 3x / hold it 3 s);
+                        while recording it shows an orange ring and a "Focus session" timer
   practice/tap.tsx      practice the way in
   practice/hold.tsx     practice the hidden recording
   demo.tsx              demo controls (dev only)
@@ -81,7 +82,7 @@ app/nura/
 | Chip (Saved) | highlight | text on-primary-container |
 | Chip (action: Try, Call) | transparent | border and text action-ink |
 | Back pill | surface | border outline |
-| Glass nav | primary-container at 40% (tint B) or surface at 50% (tint A) | active lens primary-container |
+| Glass nav | surface at 50% (tint A, the default) or primary-container at 40% (tint B) | active lens primary-container |
 | Toast | inverse | on-inverse |
 | Screen | bg | on-surface / on-surface-var |
 
@@ -105,4 +106,4 @@ When you change a colour in `schemes.ts`, run it again.
 - Taking the photo or video: the camera view is live, but the shutter does not capture anything yet
 - Keeping the audio: the microphone records, but the file is deleted on Stop (`hooks/useMicRecorder.ts`). Playback too
 - Password reset ("Forgot password?") and the real explanation per place on Resources
-- The glass nav has no blur yet (it would need `expo-blur`); it is tinted, not frosted
+- The glass nav has no blur yet (it would need `expo-blur`); it is see-through, not frosted

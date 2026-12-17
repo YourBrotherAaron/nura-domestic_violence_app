@@ -14,6 +14,8 @@ import { createContext, useContext, useMemo, useState, type ReactNode } from 're
 import { View } from 'react-native';
 
 import {
+  DEFAULT_COVER_BACKDROP,
+  DEFAULT_COVER_DESIGN,
   DEFAULT_NAV_TINT,
   DEFAULT_SCHEME,
   SCHEMES,
@@ -22,6 +24,8 @@ import {
   toKebab,
   type ColorRoles,
   type ComponentColors,
+  type CoverBackdrop,
+  type CoverDesign,
   type NavTint,
   type SchemeId,
 } from './schemes';
@@ -34,6 +38,10 @@ type ThemeValue = {
   dark: boolean;
   navTint: NavTint;
   setNavTint: (t: NavTint) => void;
+  coverBackdrop: CoverBackdrop;
+  setCoverBackdrop: (b: CoverBackdrop) => void;
+  coverDesign: CoverDesign;
+  setCoverDesign: (d: CoverDesign) => void;
 };
 
 const ThemeContext = createContext<ThemeValue | null>(null);
@@ -57,10 +65,24 @@ export const strongCardVars = (ui: ComponentColors) => toCssVars({ onSurfaceVar:
 export function NuraThemeProvider({ children }: { children: ReactNode }) {
   const [schemeId, setSchemeId] = useState<SchemeId>(DEFAULT_SCHEME);
   const [navTint, setNavTint] = useState<NavTint>(DEFAULT_NAV_TINT);
+  const [coverBackdrop, setCoverBackdrop] = useState<CoverBackdrop>(DEFAULT_COVER_BACKDROP);
+  const [coverDesign, setCoverDesign] = useState<CoverDesign>(DEFAULT_COVER_DESIGN);
   const dark = !!SCHEMES[schemeId].dark;
   const value = useMemo(
-    () => ({ schemeId, setSchemeId, colors: SCHEMES[schemeId].colors, ui: UI[schemeId], dark, navTint, setNavTint }),
-    [schemeId, dark, navTint],
+    () => ({
+      schemeId,
+      setSchemeId,
+      colors: SCHEMES[schemeId].colors,
+      ui: UI[schemeId],
+      dark,
+      navTint,
+      setNavTint,
+      coverBackdrop,
+      setCoverBackdrop,
+      coverDesign,
+      setCoverDesign,
+    }),
+    [schemeId, dark, navTint, coverBackdrop, coverDesign],
   );
 
   return (

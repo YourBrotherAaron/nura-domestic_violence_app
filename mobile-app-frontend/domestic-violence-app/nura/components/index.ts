@@ -1,6 +1,6 @@
 // Nura-specific components, built from the generic ones in ./ui.
 export { AddEntryActions } from './AddEntryActions';
-export { BottomNav, useNavLayout } from './BottomNav';
+export { BottomNav } from './BottomNav';
 export { ContrastCheck } from './ContrastCheck';
 export { CoverAppHome } from './cover/CoverAppHome';
 export { CoverAppPicker } from './CoverAppPicker';

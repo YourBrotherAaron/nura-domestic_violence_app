@@ -2,6 +2,7 @@
  * Demo content, the same as in the clickable prototype.
  * Replace with data from services/api.ts once the backend is connected.
  */
+import type { HabitColor } from '@/nura/theme/schemes';
 
 export type EntryKind = 'voice' | 'note' | 'photo';
 
@@ -50,13 +51,22 @@ export const COVER_APPS = [
   { name: 'Fitness', sub: 'Workouts' },
 ] as const;
 
-export const HABITS = [
-  { name: 'Morning meditation', done: true },
-  { name: 'Drink 8 glasses of water', done: true },
-  { name: '30 min walk', done: true },
-  { name: 'Read 20 pages', done: true },
-  { name: 'Evening journal', done: false },
-  { name: 'Stretch routine', done: false },
+/** A habit in the cover app. `color` is only picked, and shown, in cover design B. */
+export type Habit = {
+  name: string;
+  repeat: string;
+  icon: 'light-mode' | 'water-drop' | 'directions-run' | 'book' | 'edit' | 'favorite' | 'eco' | 'local-cafe' | 'bedtime' | 'music-note';
+  color?: HabitColor;
+  done: boolean;
+};
+
+export const HABITS: Habit[] = [
+  { name: 'Morning meditation', repeat: 'Every day', icon: 'light-mode', done: true },
+  { name: 'Drink 8 glasses of water', repeat: 'Every day', icon: 'water-drop', done: true },
+  { name: '30 min walk', repeat: 'Every day', icon: 'directions-run', done: true },
+  { name: 'Read 20 pages', repeat: 'Every day', icon: 'book', done: true },
+  { name: 'Evening journal', repeat: 'Every day', icon: 'edit', done: false },
+  { name: 'Stretch routine', repeat: 'Mon, Wed, Fri', icon: 'favorite', done: false },
 ];
 
 /** `kind` is the heading the place sits under, `icon` (Material icon) shows what kind of help it is. */

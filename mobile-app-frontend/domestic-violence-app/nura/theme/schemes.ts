@@ -71,6 +71,9 @@ export type ComponentColors = {
   glassEdge: string;
   /** CSS box-shadow of the glass nav (lifts it off the screen) */
   glassShadow: string;
+  /** the cover app: the block behind its greeting, and the ring during a "focus session" (recording) */
+  coverBackdrop: string;
+  coverFocus: string;
 };
 
 export type Scheme = {
@@ -187,6 +190,7 @@ export const SCHEMES: Record<SchemeId, Scheme> = {
       shutterGap: '#1c1c1e',
       // on dark, the light rim of the glass drew a bright outline, so it is toned down
       glassEdge: 'rgba(255, 255, 255, 0.10)',
+      coverFocus: '#ff9f0a',
       glassShadow: '0px 10px 28px rgba(0, 0, 0, 0.45), 0px 1px 4px rgba(0, 0, 0, 0.3)',
     },
   },
@@ -220,13 +224,34 @@ export function componentColors(scheme: Scheme): ComponentColors {
     glassPlain: withAlpha(c.surface, 0.5),
     glassEdge: 'rgba(255, 255, 255, 0.3)',
     glassShadow: '0px 10px 28px rgba(20, 20, 20, 0.14), 0px 1px 4px rgba(20, 20, 20, 0.08)',
+    coverBackdrop: c.primaryContainer,
+    coverFocus: '#e8982e',
     ...scheme.overrides,
   };
 }
 
 /** The glass nav's tint (Demo controls): A = clear glass, B = tinted with the secondary colour. */
 export type NavTint = 'plain' | 'tinted';
-export const DEFAULT_NAV_TINT: NavTint = 'tinted';
+export const DEFAULT_NAV_TINT: NavTint = 'plain';
+
+/** The coloured block behind the cover app's greeting (Demo controls). Set to 'off' for the plain version. */
+export type CoverBackdrop = 'on' | 'off';
+export const DEFAULT_COVER_BACKDROP: CoverBackdrop = 'on';
+
+/** The cover app's look (Demo controls): A = built from the app's own components, B = close to the Figma design. */
+export type CoverDesign = 'nura' | 'figma';
+export const DEFAULT_COVER_DESIGN: CoverDesign = 'nura';
+
+/** The colours of a new habit in cover design B. Mid tones, so they work in every scheme. */
+export const HABIT_COLORS = {
+  blue: '#4f7fae',
+  green: '#4a8a70',
+  ochre: '#b07a35',
+  rose: '#b5607a',
+  violet: '#8069b0',
+  slate: '#66808a',
+} as const;
+export type HabitColor = keyof typeof HABIT_COLORS;
 
 export const SCHEME_IDS = Object.keys(SCHEMES) as SchemeId[];
 

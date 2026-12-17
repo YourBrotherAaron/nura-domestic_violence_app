@@ -48,14 +48,17 @@ export function BackPill({ onPress }: { onPress: () => void }) {
   );
 }
 
-/** With `onBack` it starts with the BackPill. Without a title the bar only holds Back. */
-export function TopBar({ title, onBack, right }: { title?: string; onBack?: () => void; right?: ReactNode }) {
+/** With `onBack` it starts with the BackPill. Without a title the bar only holds Back. `overline`: a small line above the title. */
+export function TopBar({ title, overline, onBack, right }: { title?: string; overline?: ReactNode; onBack?: () => void; right?: ReactNode }) {
   return (
     <View className="min-h-[64px] w-full flex-row items-center gap-2.5 px-4">
       {onBack && <BackPill onPress={onBack} />}
-      <Text accessibilityRole="header" className="flex-1 font-manrope text-[22px] text-nura-on-surface">
-        {title ?? ''}
-      </Text>
+      <View className="flex-1">
+        {overline}
+        <Text accessibilityRole="header" className="font-manrope text-[22px] text-nura-on-surface">
+          {title ?? ''}
+        </Text>
+      </View>
       {right}
     </View>
   );
