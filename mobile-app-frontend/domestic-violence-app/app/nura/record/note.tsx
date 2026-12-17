@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { View } from 'react-native';
 
 import { TabScreen } from '@/nura/components';
-import { Body, Button, Card, Content, Icon, Muted, SectionLabel, TextField, TopBar } from '@/nura/components/ui';
+import { CardTitle, Button, Card, Content, Icon, Muted, SectionLabel, TextField, TopBar } from '@/nura/components/ui';
 import { useSaveEntry } from '@/nura/hooks/useSaveEntry';
 import { back } from '@/nura/navigation';
 import { formatNow } from '@/nura/state/mock-data';
@@ -19,7 +19,7 @@ export default function WriteNoteScreen() {
       <Content>
         <Card strong>
           <SectionLabel>Date and time</SectionLabel>
-          <Body strong>{createdAt}</Body>
+          <CardTitle>{createdAt}</CardTitle>
           <Muted>Set automatically</Muted>
         </Card>
         <TextField

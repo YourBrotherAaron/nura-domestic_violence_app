@@ -1,7 +1,7 @@
 // The cover app, look A · Nura style: the Figma design's ideas, built from the app's own components.
 // Kept to compare with B (the default) in Demo controls.
 import { useState } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
 import type { Habit } from '@/nura/state/mock-data';
 import { useNura } from '@/nura/state/NuraProvider';
@@ -10,6 +10,7 @@ import { useNavLayout } from '../GlassTabs';
 import {
   Button,
   Card,
+  CardTitle,
   Checkbox,
   Chip,
   Content,
@@ -93,9 +94,9 @@ export function NuraHome({ ring, focus, onAdd, onTab, topInset }: CoverHomeProps
           <Card elevated row>
             {ring}
             <View className="flex-1 gap-0.5">
-              <Text className="font-manrope-semibold text-[15px] text-nura-on-surface">
+              <CardTitle size={15}>
                 {done} of {habits.length} done today
-              </Text>
+              </CardTitle>
               {focus ? <FocusLine focus={focus} /> : <Muted>{habitsLeft(habits.length - done)}</Muted>}
             </View>
           </Card>

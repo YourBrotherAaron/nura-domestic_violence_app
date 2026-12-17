@@ -1,6 +1,7 @@
 import { Children, createContext, Fragment, isValidElement, useContext, type ReactNode } from 'react';
 import { Pressable, Text, View } from 'react-native';
 
+import { plainCardVars, strongCardVars, useNuraTheme } from '@/nura/theme/ThemeProvider';
 import { Icon, type IconName } from './Icon';
 
 /** True inside a ListGroup: rows then lose their own card. */
@@ -55,6 +56,10 @@ export function ListRow({
   accessibilityRole?: 'button' | 'radio' | 'checkbox';
 }) {
   const inGroup = useInGroup();
+  const { colors, ui } = useNuraTheme();
+  // a selected row has the strong card's colours; always set, so choosing a row only changes the values
+  const strong = selected && !inGroup && !filled;
+  const textVars = strong ? strongCardVars(ui) : plainCardVars(colors);
   const box = inGroup
     ? `rounded-none border-0 bg-transparent ${onPress ? 'active:bg-nura-container' : ''}`
     : filled
@@ -74,7 +79,9 @@ export function ListRow({
       )}
       {leading === 'square' && <View className="h-5 w-5 rounded-md border-2 border-nura-on-surface-var" />}
       <View className="flex-1 gap-0.5">
-        <Text className="font-manrope-semibold text-[14px] text-nura-on-surface">{title}</Text>
+        <Text style={strong ? { fontFamily: ui.strongFont } : undefined} className="font-manrope-semibold text-[14px] text-nura-on-surface">
+          {title}
+        </Text>
         {sub ? <Text className="font-manrope text-[12px] text-nura-on-surface-var">{sub}</Text> : null}
       </View>
       {trailing}
@@ -88,11 +95,14 @@ export function ListRow({
       onPress={onPress}
       accessibilityRole={accessibilityRole ?? 'button'}
       accessibilityState={accessibilityRole === 'radio' ? { selected } : accessibilityRole === 'checkbox' ? { checked: selected } : undefined}
+      style={textVars}
       className={className}>
       {content}
     </Pressable>
   ) : (
-    <View className={className}>{content}</View>
+    <View style={textVars} className={className}>
+      {content}
+    </View>
   );
 }
 

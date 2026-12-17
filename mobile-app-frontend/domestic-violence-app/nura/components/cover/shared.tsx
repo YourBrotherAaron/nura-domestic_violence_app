@@ -40,6 +40,7 @@ const mmss = (s: number) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${St
 
 /** "Focus session · 00:42": the recording's timer, in the cover app's words. */
 export function FocusLine({ focus }: { focus: FocusSession }) {
+  const { ui } = useNuraTheme();
   const [seconds, setSeconds] = useState(focus.seconds);
   const read = useRef(focus.seconds);
   useEffect(() => {
@@ -52,7 +53,7 @@ export function FocusLine({ focus }: { focus: FocusSession }) {
   }, [focus.running]);
   return (
     <View className="flex-row items-center gap-1">
-      <Icon name="timer" size={14} />
+      <Icon name="timer" size={14} color={ui.strongText} />
       <Text className="font-manrope-medium text-[12px] leading-4 text-nura-on-surface">
         {focus.running ? 'Focus session' : 'Focus paused'} · {mmss(seconds)}
       </Text>

@@ -74,7 +74,7 @@ app/nura/
 | Button secondary (outlined) | transparent | border and text action-ink |
 | Button danger (Call 112) | error | on-error |
 | Card | surface | border outline-var |
-| Card strong / selected row | highlight | selected border primary |
+| Card strong / selected row | highlight | text `ui.strongText` / `ui.strongMuted` (both orange in B · Experimental, with `CardTitle` in bold); selected border primary |
 | Summary card (Home, Saved) | highlight mixed 60% with surface, shadow | |
 | List group | surface | border outline-var, dividers outline-var |
 | Filled row | container | |

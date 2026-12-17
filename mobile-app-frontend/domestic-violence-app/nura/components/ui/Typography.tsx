@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
 import { Text, type TextProps } from 'react-native';
 
+import { useNuraTheme } from '@/nura/theme/ThemeProvider';
+
 type Props = { children: ReactNode; className?: string } & Omit<TextProps, 'children'>;
 
 /** Big page title, e.g. "A private space, just for you". */
@@ -27,6 +29,16 @@ export function Body({ children, strong, className = '', ...rest }: Props & { st
     <Text
       className={`${strong ? 'font-manrope-semibold' : 'font-manrope'} text-[14px] leading-5 text-nura-on-surface ${className}`}
       {...rest}>
+      {children}
+    </Text>
+  );
+}
+
+/** The main text of a strong or elevated card. Bold in a scheme where the subtext has the same colour. */
+export function CardTitle({ children, size = 14 }: { children: ReactNode; size?: number }) {
+  const { ui } = useNuraTheme();
+  return (
+    <Text style={{ fontFamily: ui.strongFont, fontSize: size, lineHeight: size + 6 }} className="text-nura-on-surface">
       {children}
     </Text>
   );

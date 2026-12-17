@@ -5,7 +5,7 @@
 // Both are optional: Continue always works, and Nura asks again when a voice note or the camera is opened.
 import { View } from 'react-native';
 
-import { Body, Button, Card, Chip, Content, Dock, Hint, ListGroup, ListRow, Muted, Screen, Title, TopBar, type IconName } from '@/nura/components/ui';
+import { CardTitle, Button, Card, Chip, Content, Dock, Hint, ListGroup, ListRow, Muted, Screen, Title, TopBar, type IconName } from '@/nura/components/ui';
 import { BLOCKED_TEXT, usePermission } from '@/nura/hooks/usePermission';
 import { back, go } from '@/nura/navigation';
 
@@ -51,7 +51,7 @@ export default function PermissionsScreen() {
       <Content>
         <Title>Let Nura record when you need it</Title>
         <Card strong>
-          <Body strong>Nura uses your microphone and camera to save voice notes, photos and videos.</Body>
+          <CardTitle>Nura uses your microphone and camera to save voice notes, photos and videos.</CardTitle>
           <Muted>It only records when you start it.</Muted>
         </Card>
         <ListGroup>

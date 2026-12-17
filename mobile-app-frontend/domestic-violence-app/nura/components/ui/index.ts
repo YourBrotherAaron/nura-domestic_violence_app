@@ -13,4 +13,4 @@ export { BackPill, Content, Dock, OverlayRoom, Screen, Spacer, TopBar, useOverla
 export { Switch } from './Switch';
 export { TextField } from './TextField';
 export { Toast } from './Toast';
-export { Body, Hint, Muted, SectionLabel, Title } from './Typography';
+export { Body, CardTitle, Hint, Muted, SectionLabel, Title } from './Typography';

@@ -5,7 +5,7 @@ import { Text, View } from 'react-native';
 
 import { ContrastCheck, EmergencyCard } from '@/nura/components';
 import {
-  Body,
+  Body, CardTitle,
   Button,
   Card,
   Checkbox,
@@ -192,7 +192,7 @@ export default function DemoScreen() {
           <Muted>Surface with a subtle border</Muted>
         </Card>
         <Card strong>
-          <Body strong>Strong card</Body>
+          <CardTitle>Strong card</CardTitle>
           <Muted>Uses the highlight role</Muted>
         </Card>
         <EmergencyCard />

@@ -33,16 +33,16 @@ export function SuccessCheck({ size = 84 }: { size?: number }) {
 /**
  * Saved online: a cloud with a check (cloud-done). Used where Nura tells people their entries
  * are safe, so they know the record is not only on this phone. `empty` draws the cloud without
- * the check, for when nothing is saved yet.
+ * the check, for when nothing is saved yet. `color` replaces the brand colour (on the summary card).
  */
-export function CloudDone({ size = 84, empty }: { size?: number; empty?: boolean }) {
+export function CloudDone({ size = 84, empty, color }: { size?: number; empty?: boolean; color?: string }) {
   const { colors } = useNuraTheme();
   // Outlined, like the Material Symbols icon in the prototype (MaterialIcons only has a filled one).
   return (
     <MaterialCommunityIcons
       name={empty ? 'cloud-outline' : 'cloud-check-outline'}
       size={size}
-      color={colors.primary}
+      color={color ?? colors.primary}
       accessibilityElementsHidden
       importantForAccessibility="no"
     />

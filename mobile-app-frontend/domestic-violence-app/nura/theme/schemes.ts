@@ -55,7 +55,12 @@ export type ComponentColors = {
   /** the "Saved" chip */
   chipBg: string;
   chipText: string;
-  /** muted text inside a strong (highlight) card */
+  /** main and muted text inside a strong (highlight) card, the summary card and a selected row */
+  strongText: string;
+  /** the icon on the summary card */
+  strongIcon: string;
+  /** the font of the main text in those cards: bold where it has the same colour as the subtext */
+  strongFont: 'Manrope_600SemiBold' | 'Manrope_700Bold';
   strongMuted: string;
   /** a switch that is on: track and knob */
   switchOn: string;
@@ -155,7 +160,7 @@ export const SCHEMES: Record<SchemeId, Scheme> = {
       bg: '#1c1c1e',
       surface: '#2c2c2e',
       container: '#3a3a3c',
-      containerHigh: '#48484a',
+      containerHigh: '#58585b',
       onSurface: '#f2f2f7',
       onSurfaceVar: '#aeaeb2',
       outline: '#8e8e93',
@@ -164,7 +169,7 @@ export const SCHEMES: Record<SchemeId, Scheme> = {
       onPrimary: '#1c1c1e',
       primaryContainer: '#505053',
       onPrimaryContainer: '#f2f2f7',
-      highlight: '#545457',
+      highlight: '#444446',
       action: '#ff9f0a',
       onAction: '#1c1c1e',
       actionHover: '#f09000',
@@ -175,9 +180,13 @@ export const SCHEMES: Record<SchemeId, Scheme> = {
       onInverse: '#1c1c1e',
     },
     overrides: {
-      // the highlighted cards stand out in the lighter grey, their muted text a step lighter (about 5:1)
-      summary: '#545457',
-      strongMuted: '#d1d1d6',
+      // the highlighted cards: a lighter grey with orange text, the main text in bold to tell it from the
+      // subtext. The orange is about 4.7:1 here; on a lighter grey than this it drops under 4.5:1.
+      summary: '#444446',
+      strongText: '#ff9f0a',
+      strongMuted: '#ff9f0a',
+      strongIcon: '#ff9f0a',
+      strongFont: 'Manrope_700Bold',
       // Saved chips: a grey pill with orange text (orange on the lighter grey would be under 4.5:1)
       chipBg: '#3a3a3c',
       chipText: '#ff9f0a',
@@ -214,7 +223,10 @@ export function componentColors(scheme: Scheme): ComponentColors {
     summary: mix(c.highlight, c.surface, 0.6),
     chipBg: c.highlight,
     chipText: c.onPrimaryContainer,
+    strongText: c.onSurface,
     strongMuted: c.onSurfaceVar,
+    strongIcon: c.primary,
+    strongFont: 'Manrope_600SemiBold',
     switchOn: c.primary,
     switchKnobOn: c.onPrimary,
     wave: c.primary,

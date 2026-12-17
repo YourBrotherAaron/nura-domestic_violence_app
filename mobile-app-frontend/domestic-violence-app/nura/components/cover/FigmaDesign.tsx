@@ -6,8 +6,8 @@ import { Pressable, ScrollView, Text, View } from 'react-native';
 import type { Habit } from '@/nura/state/mock-data';
 import { useNura } from '@/nura/state/NuraProvider';
 import { HABIT_COLORS, withAlpha, type HabitColor } from '@/nura/theme/schemes';
-import { useNuraTheme } from '@/nura/theme/ThemeProvider';
-import { Button, Icon, IconButton, TextField } from '../ui';
+import { strongCardVars, useNuraTheme } from '@/nura/theme/ThemeProvider';
+import { Button, CardTitle, Icon, IconButton, TextField } from '../ui';
 import { CoverTabs } from './CoverTabs';
 import {
   DAYS,
@@ -67,17 +67,17 @@ export function FigmaHome({ ring, focus, onAdd, onTab, topInset }: CoverHomeProp
       {/* Always in view, however long the list gets: this card holds the way back into Nura. */}
       <View className="px-4 pb-3 pt-1">
         <View
-          style={{ backgroundColor: ui.summary, boxShadow: '0px 1px 3px rgba(0, 0, 0, 0.12)' }}
+          style={[strongCardVars(ui), { backgroundColor: ui.summary, boxShadow: '0px 1px 3px rgba(0, 0, 0, 0.12)' }]}
           className="flex-row items-center gap-4 rounded-3xl border border-nura-outline-var p-4">
           {ring}
           <View className="flex-1 gap-0.5">
-            <Text className="font-manrope-semibold text-[16px] text-nura-on-surface">
+            <CardTitle size={16}>
               {done} of {habits.length} done today
-            </Text>
+            </CardTitle>
             {focus ? (
               <FocusLine focus={focus} />
             ) : (
-              <Text style={{ color: ui.strongMuted }} className="font-manrope text-[13px]">
+              <Text className="font-manrope text-[13px] text-nura-on-surface-var">
                 {habitsLeft(habits.length - done)}
               </Text>
             )}
